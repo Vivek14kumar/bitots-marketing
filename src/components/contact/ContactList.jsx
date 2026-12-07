@@ -1,6 +1,7 @@
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { siteConfig, whatsappLink } from "@/lib/siteConfig";
 import { cn } from "@/lib/ui";
+import { FaWhatsapp } from "react-icons/fa";
 
 /** Direct contact rows: both phone numbers, email and WhatsApp. Server component. */
 export default function ContactList({ className }) {
@@ -17,7 +18,7 @@ export default function ContactList({ className }) {
     {
       key: "wa",
       href: whatsappLink(),
-      icon: MessageCircle,
+      icon: FaWhatsapp,
       label: "WhatsApp",
       value: "Chat with the team",
       external: true,

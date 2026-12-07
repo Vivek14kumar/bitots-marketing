@@ -8,6 +8,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { siteConfig, whatsappLink } from "@/lib/siteConfig";
 import { btn, cn } from "@/lib/ui";
+import { FaWhatsapp } from "react-icons/fa";
 
 const title = "Contact Bitots — Book a Demo or Talk to Sales & Support";
 const description =
@@ -87,7 +88,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className={cn(btn.base, btn.whatsapp, btn.md, "mt-4")}
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
                 Start WhatsApp chat
               </a>
             </div>

@@ -15,6 +15,7 @@ import {
   timeLabel,
   validateLead,
 } from "@/lib/leads";
+import { FaWhatsapp } from "react-icons/fa";
 import { primaryPhone, whatsappLink } from "@/lib/siteConfig";
 import { btn, cn } from "@/lib/ui";
 
@@ -327,7 +328,7 @@ export default function BookDemoForm({ defaultMode = "demo", allowModeSwitch = f
                 rel="noopener noreferrer"
                 className={cn(btn.base, btn.whatsapp, btn.lg)}
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
                 Confirm on WhatsApp
               </a>
               <a href={`tel:${primaryPhone.e164}`} className={cn(btn.base, btn.secondary, btn.lg, "tabular-nums")}>
