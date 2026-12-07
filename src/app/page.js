@@ -1,69 +1,131 @@
-import Image from "next/image";
+import Hero from "@/components/sections/Hero";
+import TrustStrip from "@/components/sections/TrustStrip";
+import ProductScreens from "@/components/sections/ProductScreens";
+import DemoSection from "@/components/sections/DemoSection";
+import BenefitsSection from "@/components/sections/BenefitsSection";
+import ComparisonSection from "@/components/sections/ComparisonSection";
+import BookDemoSection from "@/components/sections/BookDemoSection";
+import FAQSection from "@/components/sections/FAQSection";
+import RegionsSection from "@/components/sections/RegionsSection";
+import FinalCTA from "@/components/sections/FinalCTA";
+import JsonLd from "@/components/seo/JsonLd";
+import { FAQS } from "@/data/faqs";
+import { HERO_SCREEN, SCREENS } from "@/data/screenshots";
+import { siteConfig } from "@/lib/siteConfig";
+import WhatsAppButton from "@/components/booking/WhatsAppButton";
+
+const title = "Bitots HIMS — Hospital Management Software for India";
+const description =
+  "Hospital management software for OPD, IPD, central billing, pathology lab (LIMS) and pharmacy. ABDM M1–M3 and ABHA, PM-JAY and NHCX claims, 80mm thermal and A5 printing. On-site onboarding in Mumbai, Noida and Bihar — try the product tour or book a live demo.";
+
+export const metadata = {
+  title: { absolute: title },
+  description,
+  keywords: [
+    "hospital management software",
+    "hospital management software India",
+    "HIMS software",
+    "hospital information management system",
+    "ABDM compliant HMS",
+    "ABHA integration software",
+    "PM-JAY hospital software",
+    "Ayushman Bharat hospital billing software",
+    "NHCX claims software",
+    "LIMS pathology lab software",
+    "pharmacy billing software GST",
+    "hospital billing software",
+    "nursing home software",
+    "clinic management software India",
+    "hospital software Mumbai",
+    "hospital software Noida",
+    "hospital management software Bihar",
+    "hospital software Patna",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: siteConfig.legalName,
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
+};
+
+const softwareJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${siteConfig.url}/#software`,
+  name: siteConfig.productName,
+  alternateName: "Bitots Hospital Information Management System",
+  description: siteConfig.description,
+  url: siteConfig.url,
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Hospital Information Management System",
+  operatingSystem: "Web browser, Windows, Android, iOS",
+  inLanguage: "en-IN",
+  publisher: { "@id": `${siteConfig.url}/#organization` },
+  areaServed: [
+    { "@type": "Country", name: "India" },
+    ...siteConfig.regions.map((r) => ({ "@type": r.schemaType, name: r.schemaName })),
+  ],
+  screenshot: [HERO_SCREEN, ...SCREENS].map((s) => ({
+    "@type": "ImageObject",
+    url: `${siteConfig.url}${s.image.src}`,
+    width: s.image.width,
+    height: s.image.height,
+    caption: s.alt,
+  })),
+  audience: {
+    "@type": "BusinessAudience",
+    audienceType: "Hospitals, nursing homes, clinics, diagnostic labs and hospital pharmacies",
+  },
+  featureList: [
+    "OPD registration and token queue",
+    "ABDM M1, M2, M3 and ABHA integration with Scan & Share",
+    "IPD, ward and bed management",
+    "Doctor and nurse vitals charting",
+    "Discharge summaries",
+    "Central billing with installment and refund ledger",
+    "80mm thermal and A5/A4 printing",
+    "Pathology lab management (LIMS) with WhatsApp/PDF reports",
+    "Pharmacy GST billing with batch and near-expiry alerts",
+    "Ayushman Bharat PM-JAY package billing and NHCX claims readiness",
+    "Owner mobile dashboard",
+  ],
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <JsonLd data={softwareJsonLd} />
+      <JsonLd data={faqJsonLd} />
+      <Hero />
+      <TrustStrip />
+      <ProductScreens />
+      <DemoSection />
+      <BenefitsSection />
+      <ComparisonSection />
+      <RegionsSection />
+      <BookDemoSection />
+      <FAQSection />
+      <FinalCTA />
+      
+    </>
   );
 }
