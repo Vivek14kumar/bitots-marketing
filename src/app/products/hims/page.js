@@ -1,3 +1,4 @@
+import HimsFlowCard from "@/components/hero-visuals/HimsFlowCard";
 import SeoPageLayout from "@/components/seo-pages/SeoPageLayout";
 import { himsPage as page } from "@/data/seo-pages/hims";
 import { pageMetadata, softwareJsonLd } from "@/lib/seo";
@@ -9,6 +10,7 @@ export default function HimsPage() {
     <SeoPageLayout
       page={page}
       section="Products"
+      heroAside={<HimsFlowCard />}
       primaryJsonLd={softwareJsonLd({
         ...page.schema,
         description: page.meta.description,

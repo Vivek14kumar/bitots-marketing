@@ -7,6 +7,7 @@
 export const MODULE_OPTIONS = [
   { id: "HIMS", label: "HIMS (OPD, IPD, billing)" },
   { id: "LIMS", label: "Pathology lab (LIMS)" },
+  { id: "RIS", label: "Radiology (RIS)" },
   { id: "Pharmacy", label: "Pharmacy" },
   { id: "ABDM/ABHA", label: "ABDM / ABHA" },
   { id: "Ayushman Bharat", label: "Ayushman Bharat (PM-JAY / NHCX)" },
@@ -21,7 +22,7 @@ export const CITY_OPTIONS = [
 ];
 export const CITY_IDS = CITY_OPTIONS.map((c) => c.id);
 
-export const FACILITY_OPTIONS = ["Multi-speciality hospital", "Nursing home", "Clinic / polyclinic", "Diagnostic lab", "Pharmacy"];
+export const FACILITY_OPTIONS = ["Multi-speciality hospital", "Nursing home", "Clinic / polyclinic", "Diagnostic lab / imaging centre", "Pharmacy"];
 export const BED_OPTIONS = ["No beds (OPD only)", "1–25 beds", "26–50 beds", "51–100 beds", "100+ beds"];
 export const TIME_OPTIONS = [
   { id: "Morning", label: "Morning (10 AM – 1 PM)" },

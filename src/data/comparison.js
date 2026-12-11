@@ -9,7 +9,7 @@ export const SOLUTIONS = [
 // s: "yes" | "partial" | "no"
 export const CRITERIA = [
   {
-    title: "Unified HIMS + LIMS + Pharmacy in one system",
+    title: "Unified HIMS + LIMS + RIS + Pharmacy in one system",
     bitots: { s: "yes", note: "One database, one login, one patient timeline" },
     legacy: { s: "partial", note: "Modules sold separately; data synced manually" },
     fragmented: { s: "no", note: "3–4 vendors and duplicate entry across departments" },

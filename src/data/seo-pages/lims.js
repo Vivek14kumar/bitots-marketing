@@ -1,3 +1,5 @@
+import { Barcode, Microscope, Receipt, Send, TestTubes, TriangleAlert } from "lucide-react";
+
 export const limsPage = {
   path: "/products/lims",
   crumb: "LIMS",
@@ -32,31 +34,37 @@ export const limsPage = {
     lead: "Each step is recorded against the sample's barcode, so the lab always knows where a test is and who handled it.",
     steps: [
       {
+        icon: Receipt,
         title: "Order and bill",
         body: "Tests are ordered at the lab counter, or by a doctor for an OPD or admitted patient. The order and the charge are created together, so every test processed is on a bill.",
         detail: "Walk-in · OPD · IPD orders",
       },
       {
+        icon: Barcode,
         title: "Collection and barcoding",
         body: "Each sample gets a barcode label at collection, tied to the patient, the tests and the container. The collection time and the staff member are recorded.",
         detail: "Barcode label · collection time",
       },
       {
+        icon: TestTubes,
         title: "Department-wise processing",
         body: "Samples reach the worklist of the department that runs them — for example haematology, biochemistry or microbiology — where technicians enter results test by test.",
         detail: "Department worklists",
       },
       {
+        icon: TriangleAlert,
         title: "Abnormal-value flags",
         body: "Results outside the reference range are flagged, so out-of-range values stand out to the technician and the pathologist before the report is approved.",
         detail: "Reference ranges · flags",
       },
       {
+        icon: Microscope,
         title: "Pathologist approval",
         body: "A pathologist reviews and approves each report. Nothing reaches the patient before approval, and the approval is recorded with the name and time.",
         detail: "Review · approval",
       },
       {
+        icon: Send,
         title: "Report delivery",
         body: "Approved reports go out as branded PDFs on WhatsApp, print at the counter on A4 or A5, and appear in the doctor's view of the patient's record.",
         detail: "PDF · WhatsApp · print",
@@ -167,7 +175,7 @@ export const limsPage = {
       a: "Yes. Tests ordered for an admitted patient post to their running IPD bill, so the lab charge is part of the final settlement at discharge.",
     },
   ],
-  related: ["/products/hims", "/products/pharmacy", "/solutions/abdm-integration", "/solutions/ayushman-bharat"],
+  related: ["/products/hims", "/products/ris", "/products/pharmacy", "/solutions/abdm-integration", "/solutions/ayushman-bharat"],
   demo: {
     module: "LIMS",
     title: "See Bitots LIMS with your test list",

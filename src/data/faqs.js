@@ -2,7 +2,7 @@
 export const FAQS = [
   {
     q: "What does Bitots HIMS include?",
-    a: "OPD registration and token queues, IPD with ward and bed management, central billing with advance, installment and refund ledgers, doctor and nurse vitals, discharge summaries, a pathology lab system (LIMS) and pharmacy with GST billing — all on one patient record (UHID).",
+    a: "OPD registration and token queues, IPD with ward and bed management, central billing with advance, installment and refund ledgers, doctor and nurse vitals, discharge summaries, a pathology lab system (LIMS), a radiology information system (RIS) and pharmacy with GST billing — all on one patient record (UHID).",
   },
   {
     q: "Does Bitots support ABDM and ABHA?",

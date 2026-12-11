@@ -2,21 +2,23 @@ import Hero from "@/components/sections/Hero";
 import TrustStrip from "@/components/sections/TrustStrip";
 import ProductScreens from "@/components/sections/ProductScreens";
 import DemoSection from "@/components/sections/DemoSection";
+import DemoVideoSection from "@/components/DemoVideoSection";
+import SuiteSection from "@/components/sections/SuiteSection";
 import BenefitsSection from "@/components/sections/BenefitsSection";
 import ComparisonSection from "@/components/sections/ComparisonSection";
 import BookDemoSection from "@/components/sections/BookDemoSection";
 import FAQSection from "@/components/sections/FAQSection";
 import RegionsSection from "@/components/sections/RegionsSection";
 import FinalCTA from "@/components/sections/FinalCTA";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { FAQS } from "@/data/faqs";
 import { HERO_SCREEN, SCREENS } from "@/data/screenshots";
 import { siteConfig } from "@/lib/siteConfig";
-import WhatsAppButton from "@/components/booking/WhatsAppButton";
 
 const title = "Bitots HIMS — Hospital Management Software for India";
 const description =
-  "Hospital management software for OPD, IPD, central billing, pathology lab (LIMS) and pharmacy. ABDM M1–M3 and ABHA, PM-JAY and NHCX claims, 80mm thermal and A5 printing. On-site onboarding in Mumbai, Noida and Bihar — try the product tour or book a live demo.";
+  "Hospital management software for OPD, IPD, central billing, pathology lab (LIMS), radiology (RIS) and pharmacy. ABDM M1–M3 and ABHA, PM-JAY and NHCX claims, 80mm thermal and A5 printing. On-site onboarding in Mumbai, Noida and Bihar — try the product tour or book a live demo.";
 
 export const metadata = {
   title: { absolute: title },
@@ -32,6 +34,8 @@ export const metadata = {
     "Ayushman Bharat hospital billing software",
     "NHCX claims software",
     "LIMS pathology lab software",
+    "radiology information system",
+    "RIS software India",
     "pharmacy billing software GST",
     "hospital billing software",
     "nursing home software",
@@ -60,30 +64,30 @@ export const metadata = {
 const softwareJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "@id": `${siteConfig.url}/#software`,
+  "@id": `${siteConfig.siteUrl}/#software`,
   name: siteConfig.productName,
   alternateName: "Bitots Hospital Information Management System",
   description: siteConfig.description,
-  url: siteConfig.url,
+  url: siteConfig.siteUrl,
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Hospital Information Management System",
   operatingSystem: "Web browser, Windows, Android, iOS",
   inLanguage: "en-IN",
-  publisher: { "@id": `${siteConfig.url}/#organization` },
+  publisher: { "@id": `${siteConfig.siteUrl}/#organization` },
   areaServed: [
     { "@type": "Country", name: "India" },
     ...siteConfig.regions.map((r) => ({ "@type": r.schemaType, name: r.schemaName })),
   ],
   screenshot: [HERO_SCREEN, ...SCREENS].map((s) => ({
     "@type": "ImageObject",
-    url: `${siteConfig.url}${s.image.src}`,
+    url: `${siteConfig.siteUrl}${s.image.src}`,
     width: s.image.width,
     height: s.image.height,
     caption: s.alt,
   })),
   audience: {
     "@type": "BusinessAudience",
-    audienceType: "Hospitals, nursing homes, clinics, diagnostic labs and hospital pharmacies",
+    audienceType: "Hospitals, nursing homes, clinics, diagnostic labs, imaging centres and hospital pharmacies",
   },
   featureList: [
     "OPD registration and token queue",
@@ -94,6 +98,7 @@ const softwareJsonLd = {
     "Central billing with installment and refund ledger",
     "80mm thermal and A5/A4 printing",
     "Pathology lab management (LIMS) with WhatsApp/PDF reports",
+    "Radiology information system (RIS) with modality worklists and radiologist sign-off",
     "Pharmacy GST billing with batch and near-expiry alerts",
     "Ayushman Bharat PM-JAY package billing and NHCX claims readiness",
     "Owner mobile dashboard",
@@ -118,14 +123,16 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <ProductScreens />
+      <SuiteSection />
+      <DemoVideoSection />
       <DemoSection />
       <BenefitsSection />
       <ComparisonSection />
       <RegionsSection />
+      <TestimonialsSection />
       <BookDemoSection />
       <FAQSection />
       <FinalCTA />
-      
     </>
   );
 }

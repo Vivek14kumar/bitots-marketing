@@ -1,5 +1,11 @@
+import { ClipboardList, FileCheck2, FileText, IdCard, ListChecks, Receipt } from "lucide-react";
+import { BOOK_DEMO_HREF } from "@/lib/siteConfig";
+
 export const ayushmanPage = {
   path: "/solutions/ayushman-bharat",
+  attribution:
+    "ABDM, ABHA, and Ayushman Bharat (PM-JAY) are initiatives of the National Health Authority (NHA), Government of India. Bitots provides compliant hospital management workflows.",
+  theme: "pmjay",
   crumb: "Ayushman Bharat",
   meta: {
     title: "Ayushman Bharat PM-JAY Hospital Software & NHCX Claims | Bitots",
@@ -32,31 +38,37 @@ export const ayushmanPage = {
     lead: "Every step is recorded on the case, so the billing desk, the doctors and the owner see the same status.",
     steps: [
       {
+        icon: IdCard,
         title: "Beneficiary verification",
         body: "At admission, the beneficiary's verification details and status are recorded against the patient, so the case starts with eligibility on file.",
         detail: "Beneficiary ID · verification status",
       },
       {
+        icon: ClipboardList,
         title: "Package and pre-authorisation",
         body: "The package for the case is selected and the pre-authorisation tracked: documents sent, current status and the approved amount.",
         detail: "Package · pre-auth status",
       },
       {
+        icon: FileText,
         title: "Treatment and documentation",
         body: "Admission notes, vitals, lab reports and procedure details build up in the admission record during the stay, instead of being collected at the end.",
         detail: "Notes · vitals · lab reports",
       },
       {
+        icon: Receipt,
         title: "Package billing",
         body: "The bill is raised against the package, with items outside the package kept separate, so the claim amount and the hospital's bill agree.",
         detail: "Package bill",
       },
       {
+        icon: FileCheck2,
         title: "Discharge and claim file",
         body: "The discharge summary, final bill and the document checklist are gathered for the claim. Anything missing is visible before submission, not after a query.",
         detail: "Checklist · discharge summary",
       },
       {
+        icon: ListChecks,
         title: "Tracking",
         body: "Pre-auth and claim status are kept on each case, so pending cases are visible to the billing desk and the owner.",
         detail: "Status by case",
@@ -66,6 +78,7 @@ export const ayushmanPage = {
   specs: {
     eyebrow: "Document checklist",
     title: "What each PM-JAY case collects, stage by stage",
+    itemNoun: "checklist items",
     note: "Exact document requirements vary by package and by State Health Agency.",
     groups: [
       {
@@ -98,6 +111,10 @@ export const ayushmanPage = {
     eyebrow: "NHCX readiness",
     title: "Claims, ABHA and the bill, kept in step",
     lead: "PM-JAY is moving to digital claims. Bitots keeps each case's data structured so it is ready to move with it.",
+    aside: {
+      label: "things kept in step on every PM-JAY case: claim data, ABHA links and the IPD bill",
+      links: [{ href: BOOK_DEMO_HREF, label: "Walk through a PM-JAY case live" }],
+    },
     rows: [
       {
         key: "NHCX",

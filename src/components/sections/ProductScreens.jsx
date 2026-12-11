@@ -8,6 +8,7 @@ export default function ProductScreens() {
       <div className="container-page">
         <SectionHeading
           id="screens-heading"
+          align="center"
           eyebrow="Real screens"
           title="The registration desk, as your staff will see it"
           lead="Screenshots from Bitots HIMS. Patient registration, ABHA creation and Scan & Share all start from the same desk."

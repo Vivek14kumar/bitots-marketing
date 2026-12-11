@@ -1,14 +1,14 @@
-import { MessageCircle } from "lucide-react";
 import Link from "next/link";
 import BookDemoForm from "@/components/booking/BookDemoForm";
 import ContactList from "@/components/contact/ContactList";
 import JsonLd from "@/components/seo/JsonLd";
 import ServiceCoverageMap from "@/components/ServiceCoverageMap";
+import { Phone } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import PageHeader from "@/components/ui/PageHeader";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import { siteConfig, whatsappLink } from "@/lib/siteConfig";
+import { primaryPhone, siteConfig, whatsappLink } from "@/lib/siteConfig";
 import { btn, cn } from "@/lib/ui";
-import { FaWhatsapp } from "react-icons/fa";
 
 const title = "Contact Bitots — Book a Demo or Talk to Sales & Support";
 const description =
@@ -34,9 +34,9 @@ const contactJsonLd = {
   "@type": "ContactPage",
   name: title,
   description,
-  url: `${siteConfig.url}/contact`,
+  url: `${siteConfig.siteUrl}/contact`,
   mainEntity: {
-    "@id": `${siteConfig.url}/#organization`,
+    "@id": `${siteConfig.siteUrl}/#organization`,
     "@type": "Organization",
     name: siteConfig.legalName,
     email: siteConfig.email,
@@ -50,6 +50,44 @@ const contactJsonLd = {
     })),
   },
 };
+
+/**
+ * Hero aside from `lg` up: the two fastest routes as buttons, so the header's right half is not blank.
+ * Phones skip it: the full contact list sits directly under the header there, and the sticky bar has WhatsApp.
+ */
+function QuickContact() {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(1,0,42,0.05),0_12px_32px_-18px_rgba(1,0,42,0.22)]">
+      <p className="text-[13px] font-semibold text-ink-950">Fastest ways to reach us</p>
+      <div className="mt-4 grid gap-2.5">
+        <a href={`tel:${primaryPhone.e164}`} className={cn(btn.base, btn.primary, btn.lg, "w-full")}>
+          <Phone className="size-4" aria-hidden="true" />
+          <span className="tabular-nums">Call {primaryPhone.display}</span>
+        </a>
+        <a
+          href={whatsappLink("Hi Bitots team, I'm contacting you from your website. Our hospital is ")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(btn.base, btn.whatsapp, btn.lg, "w-full")}
+        >
+          <FaWhatsapp className="size-5" aria-hidden="true" />
+          Chat on WhatsApp
+        </a>
+      </div>
+      <p className="mt-4 text-sm leading-relaxed text-slate-600">
+        Or email{" "}
+        <a href={`mailto:${siteConfig.email}`} className="font-semibold text-ink-950 underline decoration-brand-400 decoration-2 underline-offset-4">
+          {siteConfig.email}
+        </a>
+        , or{" "}
+        <a href="#contact-form" className="font-semibold text-ink-950 underline decoration-brand-400 decoration-2 underline-offset-4">
+          send the form below
+        </a>
+        .
+      </p>
+    </div>
+  );
+}
 
 export default function ContactPage() {
   return (
@@ -66,6 +104,8 @@ export default function ContactPage() {
         crumb="Contact"
         title="Talk to the Bitots team"
         lead="Book a live demo, ask about pricing, or get help with an existing installation. Call, email or WhatsApp — or use the form and we'll call you back."
+        aside={<QuickContact />}
+        asideClassName="hidden lg:block"
       />
 
       <section aria-label="Contact details and form" className="section-y bg-surface">
@@ -88,7 +128,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className={cn(btn.base, btn.whatsapp, btn.md, "mt-4")}
               >
-                <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
+                <FaWhatsapp className="size-5" aria-hidden="true" />
                 Start WhatsApp chat
               </a>
             </div>

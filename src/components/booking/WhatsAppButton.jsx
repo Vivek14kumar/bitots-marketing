@@ -1,24 +1,22 @@
 import { FaWhatsapp } from "react-icons/fa";
+import { whatsappLink } from "@/lib/siteConfig";
 
+/**
+ * Floating WhatsApp shortcut for tablets and desktops. Phones already get WhatsApp in the sticky
+ * MobileCTABar, so the button is hidden below `md` instead of stacking a second one over that bar.
+ * Number and message come from siteConfig (the only place contact details live).
+ */
 export default function WhatsAppButton() {
-  const whatsappNumber = "918796872664";
-
-  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hello, I want demo for my hospital/Clinic/Pharmacy."
-  )}`;
-
   return (
     <a
-      href={whatsappLink}
+      href={whatsappLink("Hi Bitots team, I'd like a demo of Bitots for our hospital / clinic / pharmacy.")}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-5 right-5 bottom-16 md:bottom-4 md:right-4 
-                 bg-green-500 text-white p-2 md:p-2 rounded-full 
-                 shadow-lg hover:scale-110 transition-all duration-300 
-                 z-50 animate-pulse hover:animate-none
-                 ring-4 ring-green-500/30"
+      aria-label="Chat with Bitots on WhatsApp (opens in a new tab)"
+      title="Chat on WhatsApp"
+      className="fixed right-5 bottom-5 z-40 hidden size-14 items-center justify-center rounded-full bg-emerald-700 text-white shadow-[0_8px_24px_-8px_rgb(1_0_42/0.45)] ring-4 ring-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 md:flex"
     >
-      <FaWhatsapp size={30} />
+      <FaWhatsapp className="size-7" aria-hidden="true" />
     </a>
   );
 }

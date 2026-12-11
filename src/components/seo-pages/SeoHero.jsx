@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
+import HeroBackdrop from "@/components/ui/HeroBackdrop";
 import { primaryPhone } from "@/lib/siteConfig";
+import { themeFor } from "@/lib/themes";
 import { btn, cn } from "@/lib/ui";
 
 /**
@@ -8,10 +10,11 @@ import { btn, cn } from "@/lib/ui";
  * a lead, two CTAs and a hairline fact list. Server component with no entrance motion (LCP).
  * @param {{name: string, href?: string}[]} crumbs  last item is the current page
  * @param {{label: string, value: string}[]} facts
- * @param {React.ReactNode} [aside]  optional visual for the right column (e.g. CityServiceMap); the facts then
- *   move under the CTAs as a compact row so the two columns stay balanced
+ * @param {React.ReactNode} [aside]  optional visual for the right column (CityServiceMap on location pages, a
+ *   hero-visuals card on product and solution pages); the facts then move under the CTAs as a compact row
  */
-export default function SeoHero({ crumbs, eyebrow, title, lead, facts = [], aside = null }) {
+export default function SeoHero({ crumbs, eyebrow, title, lead, facts = [], aside = null, theme }) {
+  const t = themeFor(theme);
   const factList = facts.length ? (
     <dl
       className={cn(
@@ -29,10 +32,11 @@ export default function SeoHero({ crumbs, eyebrow, title, lead, facts = [], asid
   ) : null;
 
   return (
-    <section className="border-b border-slate-200 bg-white">
+    <section className="relative isolate border-b border-slate-200 bg-white">
+      <HeroBackdrop />
       <div
         className={cn(
-          "container-page grid gap-10 pt-10 pb-14 sm:pt-14 lg:gap-16 lg:pb-20",
+          "container-page grid gap-8 pt-6 pb-10 sm:gap-10 sm:pt-10 sm:pb-14 lg:gap-16 lg:pt-12 lg:pb-20",
           aside
             ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-start xl:grid-cols-[minmax(0,1fr)_minmax(0,27rem)]"
             : "lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end",
@@ -65,11 +69,11 @@ export default function SeoHero({ crumbs, eyebrow, title, lead, facts = [], asid
 
           {eyebrow ? (
             <p className="eyebrow mt-8 flex items-center gap-2 text-ink-500">
-              <span className="h-px w-5 bg-brand-400" aria-hidden="true" />
+              <span className={cn("h-0.5 w-5 rounded-full", t.rule)} aria-hidden="true" />
               {eyebrow}
             </p>
           ) : null}
-          <h1 className="mt-4 max-w-[22ch] text-[clamp(2rem,2.8vw+1rem,3.2rem)] font-semibold leading-[1.08]">{title}</h1>
+          <h1 className="mt-3 max-w-[22ch] text-[28px] leading-[1.15] font-semibold sm:mt-4 sm:text-[clamp(2rem,2.8vw+1rem,3.2rem)] sm:leading-[1.08]">{title}</h1>
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-slate-600">{lead}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

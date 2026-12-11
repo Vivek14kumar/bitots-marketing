@@ -22,14 +22,14 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
     default: `${siteConfig.productName} — ABDM-Ready Hospital Management Software in India`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.productName,
-  authors: [{ name: siteConfig.legalName, url: siteConfig.url }],
+  authors: [{ name: siteConfig.legalName, url: siteConfig.siteUrl }],
   creator: siteConfig.legalName,
   publisher: siteConfig.legalName,
   category: "Healthcare Software",
@@ -50,13 +50,13 @@ export const viewport = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": `${siteConfig.url}/#organization`,
+  "@id": `${siteConfig.siteUrl}/#organization`,
   name: siteConfig.legalName,
   alternateName: siteConfig.name,
-  url: siteConfig.url,
+  url: siteConfig.siteUrl,
   logo: {
     "@type": "ImageObject",
-    url: `${siteConfig.url}${siteConfig.logo.src}`,
+    url: `${siteConfig.siteUrl}${siteConfig.logo.src}`,
     width: siteConfig.logo.width,
     height: siteConfig.logo.height,
   },
@@ -78,8 +78,18 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" data-scroll-behavior="smooth" className={`${inter.variable} ${jakarta.variable}`}>
-      <body className="flex min-h-dvh flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+    // suppressHydrationWarning covers only these two elements' own attributes: browser extensions
+    // (e.g. ColorZilla's `cz-shortcut-listen`, Grammarly) write to <html>/<body> before React hydrates.
+    <html
+      lang="en-IN"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
+    >
+      <body
+        className="flex min-h-dvh flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0"
+        suppressHydrationWarning
+      >
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink-950 focus:shadow-lg"
@@ -91,10 +101,10 @@ export default function RootLayout({ children }) {
           <Navbar />
           <main id="main" className="flex-1">
             {children}
-            <WhatsAppButton/>
           </main>
           <Footer />
           <MobileCTABar />
+          <WhatsAppButton />
         </MotionProvider>
       </body>
     </html>

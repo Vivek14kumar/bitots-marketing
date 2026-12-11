@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Activity, BedDouble, FileText, HeartPulse, Printer, Send, ShieldCheck, Thermometer, Wind, X } from "lucide-react";
+import { Activity, BedDouble, FileText, HeartPulse, Printer, ShieldCheck, Thermometer, Wind, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { ActionButton, Panel, Pill } from "../DemoUI";
 import { useAutoplay, useTimers } from "../useTimers";
 import VitalsChart from "./VitalsChart";
@@ -157,7 +158,7 @@ function DischargeSummary({ bed, p, onClose }) {
           <ActionButton tone="ghost" icon={Printer} onClick={() => act("print")}>
             {sent === "print" ? "Printing A4…" : "Print A4"}
           </ActionButton>
-          <ActionButton tone="ghost" icon={Send} onClick={() => act("wa")}>
+          <ActionButton tone="ghost" icon={FaWhatsapp} onClick={() => act("wa")}>
             {sent === "wa" ? "Sent ✓" : "WhatsApp"}
           </ActionButton>
           <ActionButton tone="green" icon={ShieldCheck} onClick={() => act("abha")}>

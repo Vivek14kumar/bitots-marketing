@@ -1,9 +1,9 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertCircle, ArrowRight, Check, ChevronDown, Loader2, MessageCircle, RotateCcw } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, ChevronDown, Loader2, RotateCcw } from "lucide-react";
 import {
   BED_OPTIONS,
   CITY_OPTIONS,
@@ -16,6 +16,7 @@ import {
   validateLead,
 } from "@/lib/leads";
 import { FaWhatsapp } from "react-icons/fa";
+import { PREFILL_DEMO } from "@/lib/demoEvents";
 import { primaryPhone, whatsappLink } from "@/lib/siteConfig";
 import { btn, cn } from "@/lib/ui";
 
@@ -169,7 +170,8 @@ function RadioCards({ id, name, options, value, onChange, describedBy, className
  * Demo booking / enquiry form. Posts to /api/demo-request with the page it was submitted from.
  * @param {"demo"|"inquiry"} [defaultMode]
  * @param {boolean} [allowModeSwitch]  show the demo / question switcher (Contact page)
- * @param {string|string[]} [defaultModule]  pre-checked module id(s): "HIMS" | "LIMS" | "Pharmacy" | "ABDM/ABHA" | "Ayushman Bharat"
+ * @param {string|string[]} [defaultModule]  pre-checked module id(s): "HIMS" | "LIMS" | "RIS" | "Pharmacy" | "ABDM/ABHA" | "Ayushman Bharat"
+ * Listens for PREFILL_DEMO (lib/demoEvents) so the homepage SuiteExplorer can pre-check modules and facility.
  * @param {string} [defaultCity]  pre-selected location: "Mumbai" | "Noida" | "Bihar"
  */
 export default function BookDemoForm({ defaultMode = "demo", allowModeSwitch = false, defaultModule, defaultCity }) {
@@ -184,6 +186,27 @@ export default function BookDemoForm({ defaultMode = "demo", allowModeSwitch = f
   const [reference, setReference] = useState("");
   const [serverError, setServerError] = useState("");
   const [serverFieldErrors, setServerFieldErrors] = useState({});
+  const [prefilled, setPrefilled] = useState(null); // modules applied from the Suite Explorer
+
+  const applyPrefill = useEffectEvent(({ modules = [], facilityType } = {}) => {
+    const picked = MODULE_OPTIONS.filter((o) => modules.includes(o.id)).map((o) => o.id);
+    if (!picked.length) return;
+    setMode("demo");
+    setStatus("idle");
+    setServerError("");
+    setValues((v) => ({
+      ...v,
+      modules: picked,
+      facilityType: FACILITY_OPTIONS.includes(facilityType) ? facilityType : v.facilityType,
+    }));
+    setTouched((t) => ({ ...t, modules: true, facilityType: true }));
+    setPrefilled(picked);
+  });
+  useEffect(() => {
+    const onPrefill = (e) => applyPrefill(e.detail);
+    window.addEventListener(PREFILL_DEMO, onPrefill);
+    return () => window.removeEventListener(PREFILL_DEMO, onPrefill);
+  }, []);
 
   const { errors } = validateLead({ ...values, requestType: mode });
   const show = (k) => serverFieldErrors[k] || (touched[k] || submitted ? errors[k] : undefined);
@@ -258,6 +281,7 @@ export default function BookDemoForm({ defaultMode = "demo", allowModeSwitch = f
   };
 
   const reset = () => {
+    setPrefilled(null);
     setValues(initialValues(defaultModule, defaultCity));
     setTouched({});
     setSubmitted(false);
@@ -328,7 +352,7 @@ export default function BookDemoForm({ defaultMode = "demo", allowModeSwitch = f
                 rel="noopener noreferrer"
                 className={cn(btn.base, btn.whatsapp, btn.lg)}
               >
-                <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
+                <FaWhatsapp className="size-5" aria-hidden="true" />
                 Confirm on WhatsApp
               </a>
               <a href={`tel:${primaryPhone.e164}`} className={cn(btn.base, btn.secondary, btn.lg, "tabular-nums")}>
@@ -383,6 +407,16 @@ export default function BookDemoForm({ defaultMode = "demo", allowModeSwitch = f
                   );
                 })}
               </div>
+            ) : null}
+
+            {prefilled && mode === "demo" ? (
+              <p role="status" className="flex items-start gap-2.5 rounded-md border border-slate-200 bg-surface px-3 py-2.5 text-[13px] text-slate-700">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-ink-950" aria-hidden="true" />
+                <span>
+                  Pre-filled from your suite: <span className="font-semibold text-ink-950">{prefilled.map(moduleLabel).join(", ")}</span>. Add
+                  your details below.
+                </span>
+              </p>
             ) : null}
 
             {/* Honeypot: hidden from people and assistive tech; bots that fill every field reveal themselves. */}
@@ -585,8 +619,9 @@ export default function BookDemoForm({ defaultMode = "demo", allowModeSwitch = f
                       href={whatsappLink("Hi Bitots team, I tried to book a demo on your website.")}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline underline-offset-2"
+                      className="inline-flex items-center gap-1.5 underline underline-offset-2"
                     >
+                      <FaWhatsapp className="size-4 shrink-0" aria-hidden="true" />
                       WhatsApp us
                     </a>
                   </p>

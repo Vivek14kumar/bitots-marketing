@@ -1,18 +1,38 @@
 import { Check, Minus } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
+import HeadingAside from "@/components/ui/HeadingAside";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { BOOK_DEMO_HREF } from "@/lib/siteConfig";
 import { cn } from "@/lib/ui";
+
+const DEFAULT_ASIDE = "Tell us how your desks work today and we'll show you the same work in Bitots, set up with your departments and tariffs.";
 
 /**
  * "What changes" table: the problem as it is today beside what Bitots does about it.
  * Two columns from md up; stacked with inline labels on phones.
  * @param {{before: string, after: string}[]} rows
  */
-export default function BeforeAfter({ id, eyebrow, title, lead, rows, beforeLabel = "Today", afterLabel = "With Bitots", className = "bg-white" }) {
+export default function BeforeAfter({
+  id,
+  eyebrow,
+  title,
+  lead,
+  rows,
+  beforeLabel = "Today",
+  afterLabel = "With Bitots",
+  asideText = DEFAULT_ASIDE,
+  className = "bg-white",
+}) {
   return (
     <section aria-labelledby={id} className={cn("section-y", className)}>
       <div className="container-page">
-        <SectionHeading id={id} eyebrow={eyebrow} title={title} lead={lead} />
+        <SectionHeading
+          id={id}
+          eyebrow={eyebrow}
+          title={title}
+          lead={lead}
+          aside={<HeadingAside links={[{ href: BOOK_DEMO_HREF, label: "Book a live demo" }]}>{asideText}</HeadingAside>}
+        />
 
         <div className="mt-12">
           <div className="hidden grid-cols-2 gap-10 border-b border-ink-950 pb-3 text-[13px] font-semibold md:grid">

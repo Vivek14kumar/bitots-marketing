@@ -7,7 +7,7 @@
  * dashed connectors run from.
  */
 
-export const CITY_SERVICES = "HIMS · LIMS · Pharmacy · ABDM & Ayushman Bharat";
+export const CITY_SERVICES = "HIMS · LIMS · RIS · Pharmacy · ABDM & Ayushman Bharat";
 export const AREA_SUPPORT = "On-site onboarding & live support";
 
 export const CITY_SERVICE_AREAS = {

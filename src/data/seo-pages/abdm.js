@@ -1,10 +1,15 @@
+import { FilePlus2, Fingerprint, Link2, ScanQrCode, Stethoscope } from "lucide-react";
 import { SCREENS } from "@/data/screenshots";
+import { BOOK_DEMO_HREF } from "@/lib/siteConfig";
 
 const abha = SCREENS.find((s) => s.id === "abha");
 const scanShare = SCREENS.find((s) => s.id === "scan-share");
 
 export const abdmPage = {
   path: "/solutions/abdm-integration",
+  attribution:
+    "ABDM, ABHA, and Ayushman Bharat (PM-JAY) are initiatives of the National Health Authority (NHA), Government of India. Bitots provides compliant hospital management workflows.",
+  theme: "abdm",
   crumb: "ABDM & ABHA",
   meta: {
     title: "ABDM & ABHA Integration for Hospitals — M1, M2, M3 | Bitots",
@@ -42,26 +47,31 @@ export const abdmPage = {
     lead: "Each ABDM step sits inside a task the staff already do, so compliance does not add a separate counter or a separate login.",
     steps: [
       {
+        icon: ScanQrCode,
         title: "Arrival with Scan & Share",
         body: "The patient scans the hospital's ABDM QR code with an ABHA app and shares their profile. Bitots receives the details, issues a token and puts the patient in the queue — no re-typing at the counter.",
         detail: "Scan & Share · token",
       },
       {
+        icon: Fingerprint,
         title: "ABHA at registration",
         body: "A patient without ABHA can have one created with Aadhaar OTP from the registration form, after their consent is recorded. An existing ABHA is verified by OTP and saved with the registration.",
         detail: "Create · verify · save ABHA",
       },
       {
+        icon: Stethoscope,
         title: "Consultation with earlier records",
         body: "With the patient's consent, the doctor can request records from other ABDM-connected providers and view them for the period the patient approves.",
         detail: "M3 · consented access",
       },
       {
+        icon: FilePlus2,
         title: "Records created as part of care",
         body: "Prescriptions, lab reports and discharge summaries are created in Bitots during normal work — nothing extra to fill for ABDM.",
         detail: "Prescription · lab report · discharge",
       },
       {
+        icon: Link2,
         title: "Linked to the patient's ABHA",
         body: "These records are linked to the patient's ABHA as care contexts, so the patient sees them in their PHR app and can share them with another provider by consent.",
         detail: "M2 · care-context linking",
@@ -126,21 +136,31 @@ export const abdmPage = {
     eyebrow: "ABDM explained",
     title: "Milestones M1, M2, M3 and the two registries",
     lead: "The National Health Authority defines ABDM integration in stages. Here is what each one means for a hospital, and where it lives in Bitots.",
+    aside: {
+      label: "milestones and registries, each mapped to where it lives in Bitots",
+      links: [{ href: BOOK_DEMO_HREF, label: "See M1–M3 in a live demo" }],
+    },
     rows: [
       {
         key: "M1",
+        tag: "ABHA",
+        progress: { filled: 1, of: 3 },
         title: "ABHA creation and verification",
         body: "Create a 14-digit ABHA number for a patient with Aadhaar OTP, or verify an existing ABHA with Aadhaar or mobile OTP, and keep the ABHA number and address on the patient's registration.",
         inBitots: "ABHA (OTP) on the registration form and the ABHA Verify & Create dialog.",
       },
       {
         key: "M2",
+        tag: "HIP",
+        progress: { filled: 2, of: 3 },
         title: "Health Information Provider (HIP)",
         body: "The hospital links the records it creates — prescriptions, lab reports, discharge summaries — to the patient's ABHA, and shares them with the patient's PHR app or another provider when the patient consents.",
         inBitots: "Visits and reports link from the patient's record; link requests appear on the registration desk.",
       },
       {
         key: "M3",
+        tag: "HIU",
+        progress: { filled: 3, of: 3 },
         title: "Health Information User (HIU)",
         body: "With the patient's consent, the hospital requests and views the patient's records held by other ABDM-connected providers, for the record types and period the patient approves.",
         inBitots: "Consent requests from the patient's record; approved records open in Bitots.",

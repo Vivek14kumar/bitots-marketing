@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import BookDemoLink from "@/components/booking/BookDemoLink";
 import { whatsappLink } from "@/lib/siteConfig";
 import { btn, cn } from "@/lib/ui";
@@ -18,7 +18,7 @@ export default function MobileCTABar() {
           rel="noopener noreferrer"
           className={cn(btn.base, btn.whatsapp, btn.sm, "whitespace-nowrap")}
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <FaWhatsapp className="size-5" aria-hidden="true" />
           WhatsApp
         </a>
         <BookDemoLink className={cn(btn.base, btn.primary, btn.sm, "whitespace-nowrap")}>Book free demo</BookDemoLink>

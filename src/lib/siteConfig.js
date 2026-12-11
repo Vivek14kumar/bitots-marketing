@@ -1,4 +1,15 @@
 /**
+ * Canonical origin for metadataBase, canonical URLs, the sitemap, robots.txt and JSON-LD.
+ * Set NEXT_PUBLIC_SITE_URL in the hosting environment (see .env.example); it is read at build time.
+ * Trailing slashes are trimmed so `${siteUrl}/path` never doubles them.
+ */
+const DEFAULT_SITE_URL = "https://bitots.com";
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || DEFAULT_SITE_URL).replace(/\/+$/, "");
+if (!/^https?:\/\/[^/\s]+$/.test(SITE_URL)) {
+  throw new Error(`NEXT_PUBLIC_SITE_URL must be an origin like https://bitots.com (got "${SITE_URL}")`);
+}
+
+/**
  * Central site + contact configuration. Every CTA, JSON-LD block, navbar and footer reads from here.
  */
 export const siteConfig = {
@@ -6,8 +17,8 @@ export const siteConfig = {
   legalName: "Bitots Healthcare Software",
   productName: "Bitots HIMS",
   description:
-    "Bitots HIMS is hospital management software for Indian hospitals, nursing homes, clinics and diagnostic labs — OPD, IPD, central billing, pathology lab (LIMS), pharmacy, ABDM/ABHA and Ayushman Bharat PM-JAY / NHCX in one system. On-ground support in Mumbai, Noida and Bihar.",
-  url: "https://www.bitots.com",
+    "Bitots HIMS is hospital management software for Indian hospitals, nursing homes, clinics, diagnostic labs and imaging centres — OPD, IPD, central billing, pathology lab (LIMS), radiology (RIS), pharmacy, ABDM/ABHA and Ayushman Bharat PM-JAY / NHCX in one system. On-ground support in Mumbai, Noida and Bihar.",
+  siteUrl: SITE_URL,
 
   logo: {
     src: "/bitots-logo.jpeg",
@@ -64,10 +75,31 @@ export const siteConfig = {
   ],
 
   // Static dates (Cache Components forbids reading the clock during prerender)
-  lastUpdated: "2026-12-07",
+  lastUpdated: "2026-12-11",
   copyrightYear: 2026,
 
   defaultWhatsAppMessage: "Hi Bitots team, I'd like to know more about Bitots HIMS for our hospital.",
+
+  /**
+   * Homepage product walkthrough (DemoVideoSection). `externalUrl` wins when set: a YouTube or Vimeo
+   * link plays in an embed, any other URL (e.g. Cloudinary .mp4) plays in the native player. Empty ->
+   * `localSrc` from /public. `posterSrc` is optional; without it the frame shows the real dashboard screen.
+   * `duration` and the chapter times match the current public/videos/bitots-demo.mp4 (2 min 27 s):
+   * update them whenever the video is replaced.
+   */
+  demoVideo: {
+    localSrc: "/videos/bitots-demo.mp4",
+    externalUrl: "",
+    posterSrc: "",
+    duration: "02:27",
+    title: "Bitots HIMS · Live Software Walkthrough",
+    chapters: [
+      { at: 44, title: "Owner dashboard", body: "Registrations, collections, pending dues and day-wise revenue trends." },
+      { at: 55, title: "Registration, ABHA & OPD", body: "Patient registration with ABHA, visit history and the doctor's OPD consultation." },
+      { at: 94, title: "IPD wards & discharges", body: "Admission requests, wards, rooms and beds, admitted patients and discharge." },
+      { at: 112, title: "Billing, pharmacy & roles", body: "Pending, paid and refunded bills, the pharmacy, and role-based staff access." },
+    ],
+  },
 };
 
 export const primaryPhone = siteConfig.phones[0];
@@ -83,6 +115,7 @@ export function whatsappLink(message = siteConfig.defaultWhatsAppMessage) {
 export const productLinks = [
   { href: "/products/hims", label: "HIMS", description: "OPD, IPD, billing, vitals and discharge" },
   { href: "/products/lims", label: "LIMS", description: "Samples, barcodes, approvals and reports" },
+  { href: "/products/ris", label: "RIS", description: "Radiology worklists, reporting and sign-off" },
   { href: "/products/pharmacy", label: "Pharmacy", description: "Batches, expiry alerts, GST and ward indents" },
 ];
 

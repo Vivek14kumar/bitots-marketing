@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import BookDemoLink from "@/components/booking/BookDemoLink";
 import Logo from "@/components/ui/Logo";
+import { iconFor } from "@/lib/moduleIcons";
 import { navMenu, primaryPhone, siteConfig, whatsappLink } from "@/lib/siteConfig";
 import { btn, cn } from "@/lib/ui";
 
@@ -85,17 +87,33 @@ function NavDropdown({ menu, pathname, open, setOpenId }) {
           >
             <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_12px_32px_-16px_rgba(1,0,42,0.25)]">
               <ul className="p-1.5">
-                {menu.items.map((item) => {
+                {menu.items.map((item, i) => {
                   const here = isCurrent(pathname, item.href);
+                  const Icon = iconFor(item.href);
                   return (
-                    <li key={item.href}>
+                    <motion.li
+                      key={item.href}
+                      initial={{ opacity: 0, x: -4 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.03 * i, duration: 0.16 }}
+                    >
                       <Link
                         href={item.href}
                         onClick={() => setOpenId(null)}
                         aria-current={here ? "page" : undefined}
-                        className="group flex items-start justify-between gap-3 rounded-md px-3 py-2.5 hover:bg-surface focus-visible:bg-surface"
+                        className="group flex items-start gap-3 rounded-md px-2.5 py-2.5 hover:bg-surface focus-visible:bg-surface"
                       >
-                        <span className="min-w-0">
+                        <span
+                          className={cn(
+                            "relative flex size-9 shrink-0 items-center justify-center rounded-md transition-colors",
+                            here ? "bg-ink-950 text-brand-400" : "bg-slate-100 text-ink-950 group-hover:bg-ink-950 group-hover:text-brand-400",
+                          )}
+                          aria-hidden="true"
+                        >
+                          <Icon className="size-4" />
+                          <span className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-brand-400 opacity-0 transition-opacity group-hover:opacity-100" />
+                        </span>
+                        <span className="min-w-0 flex-1">
                           <span className="flex items-center gap-2 text-sm font-semibold text-ink-950">
                             {item.label}
                             {here ? <span className="h-1.5 w-1.5 rounded-full bg-brand-400" aria-hidden="true" /> : null}
@@ -107,7 +125,7 @@ function NavDropdown({ menu, pathname, open, setOpenId }) {
                           aria-hidden="true"
                         />
                       </Link>
-                    </li>
+                    </motion.li>
                   );
                 })}
               </ul>
@@ -270,6 +288,7 @@ export default function Navbar() {
                       <ul className="mt-1">
                         {m.items.map((item) => {
                           const here = isCurrent(pathname, item.href);
+                          const Icon = iconFor(item.href);
                           return (
                             <li key={item.href}>
                               <Link
@@ -278,7 +297,12 @@ export default function Navbar() {
                                 aria-current={here ? "page" : undefined}
                                 className="flex min-h-[44px] items-center justify-between gap-3 text-[15px] font-medium text-ink-950"
                               >
-                                {item.label}
+                                <span className="flex items-center gap-3">
+                                  <span className="flex size-7 items-center justify-center rounded-md bg-slate-100 text-ink-950" aria-hidden="true">
+                                    <Icon className="size-3.5" />
+                                  </span>
+                                  {item.label}
+                                </span>
                                 {here ? <span className="h-1.5 w-1.5 rounded-full bg-brand-400" aria-hidden="true" /> : null}
                               </Link>
                             </li>
@@ -333,7 +357,7 @@ export default function Navbar() {
                     rel="noopener noreferrer"
                     className={cn(btn.base, btn.secondary, btn.md)}
                   >
-                    <MessageCircle className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                    <FaWhatsapp className="size-5 text-emerald-700" aria-hidden="true" />
                     WhatsApp
                   </a>
                   <BookDemoLink onNavigate={close} className={cn(btn.base, btn.primary, btn.md)}>

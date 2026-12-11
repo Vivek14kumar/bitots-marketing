@@ -87,7 +87,7 @@ function textEmail(lead) {
     "",
     `Call: tel:${lead.phone}`,
     `WhatsApp: https://wa.me/${lead.phone.replace(/\D/g, "")}`,
-    `Page: ${siteConfig.url}${lead.sourcePage}`,
+    `Page: ${siteConfig.siteUrl}${lead.sourcePage}`,
   ].join("\n");
 }
 
@@ -98,7 +98,7 @@ function htmlEmail(lead) {
       if (k === "Mobile") value = `<a href="tel:${lead.phone}" style="color:#01002A;font-weight:600">${value}</a>`;
       if (k === "Email") value = `<a href="mailto:${escapeHtml(lead.email)}" style="color:#01002A">${value}</a>`;
       if (k === "Source page")
-        value = `<a href="${escapeHtml(siteConfig.url + lead.sourcePage)}" style="color:#01002A;font-weight:600">${value}</a>`;
+        value = `<a href="${escapeHtml(siteConfig.siteUrl + lead.sourcePage)}" style="color:#01002A;font-weight:600">${value}</a>`;
       if (k === "Reference") value = `<span style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700">${value}</span>`;
       return `<tr>
         <td style="padding:10px 16px 10px 0;border-bottom:1px solid #E2E8F0;color:#64748B;font-size:13px;white-space:nowrap;vertical-align:top">${escapeHtml(k)}</td>

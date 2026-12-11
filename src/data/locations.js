@@ -78,6 +78,11 @@ const MUMBAI = {
       body: "For hospital labs and diagnostic centres: barcoded samples, pathologist approval and reports on WhatsApp.",
     },
     {
+      name: "RIS",
+      href: "/products/ris",
+      body: "For hospital imaging departments and diagnostic centres: X-ray, USG, CT and MRI worklists, report templates and signed reports on WhatsApp.",
+    },
+    {
       name: "Pharmacy",
       href: "/products/pharmacy",
       body: "Batch-wise GST billing at the hospital pharmacy, with ward indents posted to IPD bills.",
@@ -220,6 +225,11 @@ const NOIDA = {
       name: "LIMS",
       href: "/products/lims",
       body: "For hospital labs and diagnostic centres: barcodes, pathologist approval and WhatsApp reports.",
+    },
+    {
+      name: "RIS",
+      href: "/products/ris",
+      body: "Radiology for specialty hospitals and imaging centres: a worklist per machine, radiologist sign-off and scan-to-report time tracked for every study.",
     },
     {
       name: "ABDM & ABHA",
@@ -368,6 +378,11 @@ const BIHAR = {
       name: "LIMS",
       href: "/products/lims",
       body: "Barcoded samples and WhatsApp reports for hospital labs and pathology centres.",
+    },
+    {
+      name: "RIS",
+      href: "/products/ris",
+      body: "X-ray and ultrasound rooms on one worklist, with reports printed with a QR code or sent on WhatsApp instead of written into registers.",
     },
     {
       name: "ABDM & ABHA",

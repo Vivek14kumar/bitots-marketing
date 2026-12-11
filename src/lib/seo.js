@@ -1,6 +1,6 @@
 import { siteConfig } from "@/lib/siteConfig";
 
-const ORG_ID = `${siteConfig.url}/#organization`;
+const ORG_ID = `${siteConfig.siteUrl}/#organization`;
 
 /** Complete per-page metadata (title, description, keywords, canonical, Open Graph, Twitter). */
 export function pageMetadata({ title, description, path, keywords = [] }) {
@@ -29,7 +29,7 @@ export function breadcrumbJsonLd(items) {
       "@type": "ListItem",
       position: i + 1,
       name: it.name,
-      item: `${siteConfig.url}${it.path}`,
+      item: `${siteConfig.siteUrl}${it.path}`,
     })),
   };
 }
@@ -53,8 +53,8 @@ function provider() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: siteConfig.legalName,
-    url: siteConfig.url,
-    logo: `${siteConfig.url}${siteConfig.logo.src}`,
+    url: siteConfig.siteUrl,
+    logo: `${siteConfig.siteUrl}${siteConfig.logo.src}`,
     email: siteConfig.email,
     telephone: siteConfig.phones.map((p) => p.e164),
     contactPoint: siteConfig.phones.map((p) => ({
@@ -73,10 +73,10 @@ export function softwareJsonLd({ name, description, path, subCategory, features,
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "@id": `${siteConfig.url}${path}#software`,
+    "@id": `${siteConfig.siteUrl}${path}#software`,
     name,
     description,
-    url: `${siteConfig.url}${path}`,
+    url: `${siteConfig.siteUrl}${path}`,
     applicationCategory: "BusinessApplication",
     applicationSubCategory: subCategory,
     operatingSystem: "Web browser",
@@ -88,7 +88,7 @@ export function softwareJsonLd({ name, description, path, subCategory, features,
       ? {
           screenshot: screenshots.map((s) => ({
             "@type": "ImageObject",
-            url: `${siteConfig.url}${s.image.src}`,
+            url: `${siteConfig.siteUrl}${s.image.src}`,
             width: s.image.width,
             height: s.image.height,
             caption: s.alt,
@@ -106,10 +106,10 @@ export function serviceJsonLd({ name, description, path, serviceType, areaServed
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${siteConfig.url}${path}#service`,
+    "@id": `${siteConfig.siteUrl}${path}#service`,
     name,
     description,
-    url: `${siteConfig.url}${path}`,
+    url: `${siteConfig.siteUrl}${path}`,
     serviceType,
     provider: provider(),
     areaServed,
@@ -117,7 +117,7 @@ export function serviceJsonLd({ name, description, path, serviceType, areaServed
     availableChannel: {
       "@type": "ServiceChannel",
       servicePhone: siteConfig.phones.map((p) => ({ "@type": "ContactPoint", telephone: p.e164 })),
-      serviceUrl: `${siteConfig.url}${path}#book-demo`,
+      serviceUrl: `${siteConfig.siteUrl}${path}#book-demo`,
     },
   };
 }

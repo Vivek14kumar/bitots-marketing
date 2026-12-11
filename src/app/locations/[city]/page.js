@@ -17,6 +17,8 @@ import { locationLinks, productLinks, solutionLinks } from "@/lib/siteConfig";
 // so opt this route out of instant-navigation validation instead of splitting it behind Suspense.
 export const instant = false;
 
+const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
+
 // Cache Components: `dynamicParams` is unavailable, so unknown slugs fall through to notFound() below.
 export function generateStaticParams() {
   return LOCATIONS.map((l) => ({ city: l.slug }));
@@ -77,7 +79,7 @@ export default async function LocationPage({ params }) {
       <ModuleRows
         id="suite-heading"
         eyebrow="The Bitots suite"
-        title={`Five modules for ${loc.city} hospitals, on one patient record`}
+        title={`${COUNT_WORDS[loc.modules.length] ?? loc.modules.length} modules for ${loc.city} hospitals, on one patient record`}
         lead="Start with the modules you need; each shares the same UHID and the same bill."
         modules={loc.modules}
       />

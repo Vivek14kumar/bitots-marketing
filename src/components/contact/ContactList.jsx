@@ -1,7 +1,7 @@
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { siteConfig, whatsappLink } from "@/lib/siteConfig";
 import { cn } from "@/lib/ui";
-import { FaWhatsapp } from "react-icons/fa";
 
 /** Direct contact rows: both phone numbers, email and WhatsApp. Server component. */
 export default function ContactList({ className }) {

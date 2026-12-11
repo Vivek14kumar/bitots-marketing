@@ -1,3 +1,4 @@
+import { BedDouble, FileCheck2, HeartPulse, Receipt, Stethoscope, Users } from "lucide-react";
 import { HERO_SCREEN, SCREENS } from "@/data/screenshots";
 
 const registration = SCREENS.find((s) => s.id === "registration");
@@ -29,7 +30,7 @@ export const himsPage = {
     facts: [
       { label: "Built for", value: "Hospitals, nursing homes, multi-speciality clinics" },
       { label: "Prints on", value: "80mm thermal · A5 · A4" },
-      { label: "Works with", value: "LIMS · Pharmacy · ABDM · PM-JAY" },
+      { label: "Works with", value: "LIMS · RIS · Pharmacy · ABDM · PM-JAY" },
     ],
   },
   shots: [
@@ -42,31 +43,37 @@ export const himsPage = {
     lead: "The same patient record moves through every department, so nothing is typed twice and every charge lands on the bill.",
     steps: [
       {
+        icon: Users,
         title: "OPD registration and tokens",
         body: "Reception searches by UHID, visit number, name or mobile, registers new patients with their ABHA details, and issues a token to the right doctor's queue. Walk-ins, follow-ups and emergencies use the same desk.",
         detail: "UHID · doctor-wise tokens · emergency",
       },
       {
+        icon: Stethoscope,
         title: "Consultation and orders",
         body: "Doctors see their queue and each patient's history. Lab tests and procedures ordered for the patient reach the lab worklist and the bill without being re-entered.",
         detail: "Queue · history · orders",
       },
       {
+        icon: BedDouble,
         title: "Admission and bed management",
         body: "Admit from OPD or emergency, allot a ward and bed, and transfer between beds or wards. Advance deposits are recorded against the admission.",
         detail: "Admission · bed transfer · advance",
       },
       {
+        icon: HeartPulse,
         title: "Shared doctor and nurse vitals",
         body: "Nurses and doctors record temperature, pulse, blood pressure and SpO₂ on one chart, so the next shift and the consultant see the same trend.",
         detail: "Vitals chart · shift hand-over",
       },
       {
+        icon: Receipt,
         title: "Central billing",
         body: "Consultation, room rent, procedures, lab and pharmacy charges build up on one running bill. Take partial payments and installments, and issue refunds or discounts with a reason and an approver.",
         detail: "Running bill · installments · refunds",
       },
       {
+        icon: FileCheck2,
         title: "Discharge",
         body: "Prepare the discharge summary from the admission record, settle the final bill, and print on A4 or A5 — or send it to the patient as a PDF on WhatsApp.",
         detail: "Discharge summary · final bill",
@@ -179,11 +186,11 @@ export const himsPage = {
       a: "Yes. Access is role-based: reception, nursing, doctors, billing, lab, pharmacy and administrators each see the screens their job needs, and sensitive actions can be limited to specific users.",
     },
     {
-      q: "Is the HIMS connected to the lab and the pharmacy?",
-      a: "Yes. Lab tests ordered for a patient appear on the lab worklist and the bill, and medicines issued to admitted patients post to their IPD bill. Bitots LIMS and Pharmacy share the same patient record and billing ledger as the HIMS.",
+      q: "Is the HIMS connected to the lab, radiology and the pharmacy?",
+      a: "Yes. Lab tests and scans ordered for a patient appear on the lab or radiology worklist and on the bill, and medicines issued to admitted patients post to their IPD bill. Bitots LIMS, RIS and Pharmacy share the same patient record and billing ledger as the HIMS.",
     },
   ],
-  related: ["/products/lims", "/products/pharmacy", "/solutions/abdm-integration", "/solutions/ayushman-bharat"],
+  related: ["/products/lims", "/products/ris", "/products/pharmacy", "/solutions/abdm-integration", "/solutions/ayushman-bharat"],
   demo: {
     module: "HIMS",
     title: "See Bitots HIMS with your own departments",

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-export const VIEWPORT = { once: true, amount: 0.2 };
+export const VIEWPORT = { once: true, amount: 0.15 };
 export const EASE_OUT = [0.22, 1, 0.36, 1];
 
 const TAGS = {
@@ -16,14 +16,14 @@ const TAGS = {
 };
 
 /**
- * Fades + slides children in once when 20% visible.
+ * Fades + slides children in once when 15% visible.
  * Only opacity and transform are animated (GPU-friendly, no layout shift).
  */
 export default function Reveal({
   children,
   as = "div",
   delay = 0,
-  y = 16,
+  y = 18,
   x = 0,
   duration = 0.5,
   className,

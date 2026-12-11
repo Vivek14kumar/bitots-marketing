@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useInView } from "framer-motion";
-import { BedDouble, ChevronLeft, ChevronRight, FlaskConical, Fingerprint, Pause, Pill, Play, Receipt, Search } from "lucide-react";
+import { BedDouble, ChevronLeft, ChevronRight, FlaskConical, Fingerprint, Pause, Pill, Play, Receipt, ScanLine, Search } from "lucide-react";
 import OpdModule from "./modules/OpdModule";
 import BillingModule from "./modules/BillingModule";
 import IpdModule from "./modules/IpdModule";
 import LabModule from "./modules/LabModule";
 import PharmacyModule from "./modules/PharmacyModule";
+import RisModule from "./modules/RisModule";
 import { BOOK_DEMO_HREF } from "@/lib/siteConfig";
 import { btn, cn } from "@/lib/ui";
 
@@ -46,6 +47,14 @@ const MODULES = [
     title: "Pathology lab (LIMS) and report delivery",
     blurb: "Barcoded samples move from collection to verification; reports go out on WhatsApp or as a signed PDF.",
     Component: LabModule,
+  },
+  {
+    id: "ris",
+    label: "RIS / Radiology",
+    icon: ScanLine,
+    title: "Radiology (RIS) worklist and report sign-off",
+    blurb: "Studies move through the modality worklist; the radiologist reports from a template and signs, and the report goes out with a QR link.",
+    Component: RisModule,
   },
   {
     id: "pharmacy",
@@ -157,19 +166,19 @@ export default function InteractiveDemo() {
                   onClick={() => go(i)}
                   className={cn(
                     "relative flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-md px-3 text-left text-[13px] transition-colors lg:min-h-[38px]",
-                    selected ? "font-semibold text-ink-950" : "font-medium text-slate-600 hover:text-ink-950",
+                    selected ? "font-semibold text-white lg:text-ink-950" : "font-medium text-slate-600 hover:text-ink-950",
                   )}
                 >
                   {selected ? (
                     <motion.span
                       layoutId="demo-active-tab"
-                      className="absolute inset-0 rounded-md bg-white shadow-[0_0_0_1px_rgb(226_232_240)]"
+                      className="absolute inset-0 rounded-md bg-ink-950 lg:bg-white lg:shadow-[0_0_0_1px_rgb(226_232_240)]"
                       transition={{ type: "spring", stiffness: 520, damping: 42 }}
                     >
                       <span className="absolute inset-y-2 left-0 hidden w-0.5 rounded-full bg-ink-950 lg:block" />
                     </motion.span>
                   ) : null}
-                  <Icon className={cn("relative h-4 w-4 shrink-0", selected ? "text-ink-950" : "text-slate-400")} aria-hidden="true" />
+                  <Icon className={cn("relative h-4 w-4 shrink-0", selected ? "text-brand-400 lg:text-ink-950" : "text-slate-400")} aria-hidden="true" />
                   <span className="relative whitespace-nowrap">{m.label}</span>
                 </button>
               );

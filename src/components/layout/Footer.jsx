@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaWhatsapp } from "react-icons/fa";
 import Logo from "@/components/ui/Logo";
 import { BOOK_DEMO_HREF, locationLinks, productLinks, siteConfig, solutionLinks, whatsappLink } from "@/lib/siteConfig";
 
@@ -99,8 +100,9 @@ export default function Footer() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-emerald-800 hover:underline"
+                className="inline-flex items-center gap-2 font-medium text-emerald-800 hover:underline"
               >
+                <FaWhatsapp className="size-5 shrink-0" aria-hidden="true" />
                 Chat on WhatsApp
               </a>
             </li>

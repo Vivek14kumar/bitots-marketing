@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/motion/Reveal";
+import HeadingAside from "@/components/ui/HeadingAside";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { primaryPhone, siteConfig } from "@/lib/siteConfig";
 
@@ -21,6 +22,16 @@ export default function RegionsSection({
           eyebrow={eyebrow}
           title={title}
           lead={lead}
+          aside={
+            <HeadingAside
+              metric={siteConfig.regions.length}
+              label="regions with an on-site team for installation, staff training and follow-up visits"
+              links={[
+                { href: `tel:${primaryPhone.e164}`, label: `Call ${primaryPhone.display}`, numeric: true },
+                ...(showLink ? [{ href: "/contact", label: "Contact the team" }] : []),
+              ]}
+            />
+          }
         />
 
         <ul className="mt-12 grid border-t border-slate-200 md:grid-cols-3">
@@ -45,24 +56,9 @@ export default function RegionsSection({
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-slate-200 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-slate-600">
-            Hospital elsewhere in India? Implementation and training run remotely, with the same support team.
-          </p>
-          <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a href={`tel:${primaryPhone.e164}`} className="font-semibold tabular-nums text-ink-950 hover:underline">
-              {primaryPhone.display}
-            </a>
-            {showLink ? (
-              <Link
-                href="/contact"
-                className="font-semibold text-ink-950 underline decoration-brand-400 decoration-2 underline-offset-4"
-              >
-                Contact the team
-              </Link>
-            ) : null}
-          </p>
-        </div>
+        <p className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-600">
+          Hospital elsewhere in India? Implementation and training run remotely, with the same support team.
+        </p>
       </div>
     </section>
   );

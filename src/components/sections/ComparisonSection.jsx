@@ -67,19 +67,19 @@ export default function ComparisonSection() {
   return (
     <section id="compare" aria-labelledby="compare-heading" className="section-y border-y border-slate-200 bg-surface">
       <div className="container-page">
-        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-          <SectionHeading
-            id="compare-heading"
-            eyebrow="Compare"
-            title="How Bitots compares with what most hospitals use today"
-            lead="If you are evaluating hospital software, these are the eight questions worth asking any vendor — answered for Bitots, legacy desktop software and a mix of separate tools."
-          />
-          <Reveal>
+        <SectionHeading
+          id="compare-heading"
+          align="center"
+          eyebrow="Compare"
+          title="How Bitots compares with what most hospitals use today"
+          lead="If you are evaluating hospital software, these are the eight questions worth asking any vendor — answered for Bitots, legacy desktop software and a mix of separate tools."
+        >
+          <p className="mt-6 flex justify-center">
             <Link href={BOOK_DEMO_HREF} className={cn(btn.base, btn.secondary, btn.md)}>
               Compare live against your current system
             </Link>
-          </Reveal>
-        </div>
+          </p>
+        </SectionHeading>
 
         <Reveal className="mt-12">
           <SpecSheet />

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCheck, CheckCircle2, ChevronRight, Download, FileText, FlaskConical, Loader2, MessageCircle, Microscope, TestTube } from "lucide-react";
+import { CheckCheck, CheckCircle2, ChevronRight, Download, FileText, FlaskConical, Loader2, Microscope, TestTube } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { ActionButton, Panel, Pill, Stat } from "../DemoUI";
 import { useAutoplay, useTimers } from "../useTimers";
 import { cn } from "@/lib/ui";
@@ -239,7 +240,7 @@ export default function LabModule({ autoplay }) {
             <div className="mt-3 grid grid-cols-2 gap-2">
               <ActionButton
                 tone="green"
-                icon={MessageCircle}
+                icon={FaWhatsapp}
                 onClick={() => sendReport("whatsapp")}
                 loading={sending && send.channel === "whatsapp"}
                 disabled={sending}

@@ -14,6 +14,9 @@ export const btn = {
   primary: "bg-ink-950 text-white hover:bg-ink-800 focus-visible:outline-ink-700",
   // logo yellow — primary action on the dark ink band only
   accent: "bg-brand-400 text-ink-950 hover:bg-brand-300 focus-visible:outline-brand-400",
+  // logo yellow on a light surface — the homepage hero's main CTA only (inset ring defines the edge on white)
+  brand:
+    "bg-brand-400 text-ink-950 shadow-sm ring-1 ring-ink-950/10 ring-inset hover:bg-brand-500 focus-visible:outline-ink-950",
   whatsapp: "bg-emerald-700 text-white hover:bg-emerald-800 focus-visible:outline-emerald-700",
   secondary:
     "border border-slate-300 bg-white text-ink-950 hover:border-ink-950 focus-visible:outline-ink-700",

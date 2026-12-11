@@ -1,3 +1,5 @@
+import { BedDouble, CalendarClock, ChartColumn, ShoppingCart, Truck, Undo2 } from "lucide-react";
+
 export const pharmacyPage = {
   path: "/products/pharmacy",
   crumb: "Pharmacy",
@@ -32,31 +34,37 @@ export const pharmacyPage = {
     lead: "Every movement of stock — purchase, sale, ward issue or return — is entered against a batch, so the stock ledger and the bills always agree.",
     steps: [
       {
+        icon: Truck,
         title: "Purchase entry",
         body: "Enter supplier invoices with batch number, expiry date, MRP, purchase rate and GST, so stock is known batch by batch from the day it arrives.",
         detail: "Supplier invoice · batch · expiry",
       },
       {
+        icon: ShoppingCart,
         title: "Counter sale",
         body: "Bill OPD and walk-in customers with batch selection. GST is applied per item and shown on the invoice as CGST and SGST.",
         detail: "GST invoice · 80mm / A5",
       },
       {
+        icon: BedDouble,
         title: "Ward indent",
         body: "Nursing raises an indent for an admitted patient; the pharmacy issues against it, and the medicines post to that patient's IPD bill.",
         detail: "Indent · issue · IPD bill",
       },
       {
+        icon: Undo2,
         title: "Returns",
         body: "Patient returns and supplier returns are entered against the original batch, keeping stock and the supplier ledger correct.",
         detail: "Patient and supplier returns",
       },
       {
+        icon: CalendarClock,
         title: "Expiry and stock alerts",
         body: "Batches nearing expiry and items below their reorder level are listed before they turn into a write-off or a stock-out.",
         detail: "Near-expiry · low stock",
       },
       {
+        icon: ChartColumn,
         title: "Ledgers and reports",
         body: "A stock ledger by item and batch, GST-wise sales and purchase summaries, and what each supplier is owed — ready for your accountant.",
         detail: "Stock ledger · supplier ledger",

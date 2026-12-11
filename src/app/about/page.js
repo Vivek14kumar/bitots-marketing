@@ -3,6 +3,7 @@ import Reveal from "@/components/motion/Reveal";
 import FinalCTA from "@/components/sections/FinalCTA";
 import RegionsSection from "@/components/sections/RegionsSection";
 import JsonLd from "@/components/seo/JsonLd";
+import HeadingAside from "@/components/ui/HeadingAside";
 import PageHeader from "@/components/ui/PageHeader";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -10,7 +11,7 @@ import { siteConfig } from "@/lib/siteConfig";
 
 const title = "About Bitots — Hospital Software Built for Indian Hospitals";
 const description =
-  "Why Bitots builds unified HIMS, LIMS, pharmacy, ABDM/ABHA and Ayushman Bharat software for Indian hospitals, nursing homes, clinics and labs — with on-site teams in Mumbai, Noida and Bihar.";
+  "Why Bitots builds unified HIMS, LIMS, RIS, pharmacy, ABDM/ABHA and Ayushman Bharat software for Indian hospitals, nursing homes, clinics and labs — with on-site teams in Mumbai, Noida and Bihar.";
 
 export const metadata = pageMetadata({
   title,
@@ -37,6 +38,11 @@ const products = [
     name: "LIMS",
     href: "/products/lims",
     body: "Barcoded sample tracking from collection to verification, reference ranges and flags, and reports delivered as signed PDFs or on WhatsApp.",
+  },
+  {
+    name: "RIS",
+    href: "/products/ris",
+    body: "Radiology worklists for X-ray, USG, CT and MRI, report templates with radiologist sign-off, scan-to-report time tracking, and reports on WhatsApp with a QR link.",
   },
   {
     name: "Pharmacy",
@@ -87,13 +93,13 @@ const aboutJsonLd = {
   "@type": "AboutPage",
   name: title,
   description,
-  url: `${siteConfig.url}/about`,
-  about: { "@id": `${siteConfig.url}/#organization` },
+  url: `${siteConfig.siteUrl}/about`,
+  about: { "@id": `${siteConfig.siteUrl}/#organization` },
 };
 
 function Facts() {
   const facts = [
-    { label: "What we build", value: "HIMS · LIMS · Pharmacy" },
+    { label: "What we build", value: "HIMS · LIMS · RIS · Pharmacy" },
     { label: "Standards", value: "ABDM M1–M3 · PM-JAY · NHCX · GST" },
     { label: "On the ground", value: "Mumbai · Noida · Bihar" },
   ];
@@ -123,7 +129,7 @@ export default function AboutPage() {
       <PageHeader
         crumb="About"
         title="We build hospital software for the way Indian hospitals actually run."
-        lead="Bitots makes one system for the reception desk, the wards, the lab, the pharmacy and the accounts office — for hospitals, nursing homes, clinics and diagnostic labs across India."
+        lead="Bitots makes one system for the reception desk, the wards, the lab, radiology, the pharmacy and the accounts office — for hospitals, nursing homes, clinics and diagnostic labs across India."
         aside={<Facts />}
       />
 
@@ -157,8 +163,18 @@ export default function AboutPage() {
           <SectionHeading
             id="build-heading"
             eyebrow="What we build"
-            title="Five parts, one patient record"
+            title="Six parts, one patient record"
             lead="Each module works on its own, and all of them share the same UHID, the same bill and the same audit trail."
+            aside={
+              <HeadingAside
+                links={[
+                  { href: "/#live-demo", label: "Try them in the product tour" },
+                  { href: "/#suite", label: "Pick modules for your facility" },
+                ]}
+              >
+                Start with the modules you run today and add the rest later, without moving data between systems.
+              </HeadingAside>
+            }
           />
           <ol className="mt-12 border-t border-slate-200">
             {products.map((p, i) => (
@@ -196,6 +212,16 @@ export default function AboutPage() {
             eyebrow="Engineering & compliance"
             title="The standards we hold ourselves to"
             lead="Principles that shape how Bitots is built and how we work with hospitals."
+            aside={
+              <HeadingAside
+                links={[
+                  { href: "/solutions/abdm-integration", label: "ABDM integration" },
+                  { href: "/solutions/ayushman-bharat", label: "Ayushman Bharat (PM-JAY)" },
+                ]}
+              >
+                How these principles apply to the national health programmes:
+              </HeadingAside>
+            }
           />
           <div className="mt-12 grid border-t border-l border-slate-200 sm:grid-cols-2 lg:grid-cols-3">
             {standards.map((s, i) => (
