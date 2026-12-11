@@ -49,7 +49,7 @@ export default function ModuleRows({ id, eyebrow, title, lead, modules, classNam
               <p className="leading-relaxed text-slate-600">{m.body}</p>
               <Link
                 href={m.href}
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-ink-950 underline decoration-brand-400 decoration-2 underline-offset-4 hover:decoration-ink-950 md:min-h-0"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-ink-950 underline decoration-brand-600 decoration-2 underline-offset-4 hover:decoration-ink-950 md:min-h-0"
               >
                 {m.name} details
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

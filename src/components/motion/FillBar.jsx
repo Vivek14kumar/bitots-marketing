@@ -8,7 +8,7 @@ import { cn } from "@/lib/ui";
  * Readiness / progress bar that fills when scrolled into view (scaleX, so it is compositor-only).
  * `value` is 0–1. With `segments`, it renders that many cells and fills the first `filled` in sequence.
  */
-export default function FillBar({ value = 1, segments, filled = 0, label, className, fillClassName = "bg-brand-400", trackClassName = "bg-slate-200" }) {
+export default function FillBar({ value = 1, segments, filled = 0, label, className, fillClassName = "bg-brand-600", trackClassName = "bg-slate-200" }) {
   if (segments) {
     return (
       <div role="img" aria-label={label} className={cn("flex gap-1", className)}>

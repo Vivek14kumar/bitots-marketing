@@ -146,7 +146,7 @@ function Documents({ docs, toggle }) {
             <li key={d.id}>
               <label
                 className={cn(
-                  "flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-md border px-2.5 text-[12px] transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ink-950/15",
+                  "flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-md border px-2.5 text-[12px] transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-brand-600/30",
                   on ? "border-emerald-200 bg-emerald-50/60 text-ink-950" : "border-slate-200 text-slate-700 hover:border-slate-400",
                 )}
               >

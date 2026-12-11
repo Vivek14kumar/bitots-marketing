@@ -46,7 +46,7 @@ function FoundingProgramme() {
         <div className="grid overflow-hidden rounded-xl border border-slate-200 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="border-b border-slate-200 bg-brand-50/60 p-6 sm:p-8 lg:border-r lg:border-b-0">
             <p className="eyebrow flex items-center gap-2 text-ink-500">
-              <span className="h-0.5 w-5 rounded-full bg-brand-400" aria-hidden="true" />
+              <span className="h-0.5 w-5 rounded-full bg-brand-600" aria-hidden="true" />
               Founding Hospital Onboarding Programme
             </p>
             <h2 id="founding-heading" className="mt-4 text-2xl font-semibold tracking-tight text-balance sm:text-[1.75rem]">
@@ -108,7 +108,7 @@ function Stars({ rating }) {
     <p className="flex items-center gap-0.5">
       <span className="sr-only">Rated {rating} out of 5</span>
       {[1, 2, 3, 4, 5].map((n) => (
-        <Star key={n} className={cn("size-4", n <= rating ? "fill-brand-400 text-brand-500" : "text-slate-300")} aria-hidden="true" />
+        <Star key={n} className={cn("size-4", n <= rating ? "fill-brand-600 text-brand-700" : "text-slate-300")} aria-hidden="true" />
       ))}
     </p>
   );

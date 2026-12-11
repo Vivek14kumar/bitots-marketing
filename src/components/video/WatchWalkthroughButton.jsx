@@ -24,11 +24,11 @@ export default function WatchWalkthroughButton({ className }) {
       href="#walkthrough"
       onClick={onClick}
       className={cn(
-        "group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border-2 border-ink-950 bg-white py-1 pr-4 pl-1.5 text-[15px] font-semibold text-ink-950 transition-colors duration-150 hover:bg-ink-950 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-700",
+        "group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border-2 border-ink-950 bg-white py-1 pr-4 pl-1.5 text-[15px] font-semibold text-ink-950 transition-colors duration-150 hover:bg-ink-950 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600",
         className,
       )}
     >
-      <span className="flex size-8 items-center justify-center rounded-full bg-sky-600 text-white transition-transform duration-200 group-hover:scale-110">
+      <span className="flex size-8 items-center justify-center rounded-full bg-brand-600 text-white transition-transform duration-200 group-hover:scale-110">
         <Play className="size-3.5 translate-x-px fill-current" aria-hidden="true" />
       </span>
       Watch walkthrough

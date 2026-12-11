@@ -67,14 +67,14 @@ export default function DashboardHotspots() {
                 touch();
                 setPinned((p) => (p === h.id ? null : h.id));
               }}
-              className="absolute -top-5 -left-5 flex size-10 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink-950"
+              className="absolute -top-5 -left-5 flex size-10 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-600"
             >
-              <span className="absolute inset-2 animate-hotspot-pulse rounded-full bg-brand-400/60" aria-hidden="true" />
+              <span className="absolute inset-2 animate-hotspot-pulse rounded-full bg-brand-600/40" aria-hidden="true" />
               <span
                 className={cn(
                   "relative flex size-6 items-center justify-center rounded-full text-[11px] font-bold tabular-nums ring-[3px] transition-transform duration-200",
                   (isPinned || showLabel) && "scale-110",
-                  isPinned ? "bg-ink-950 text-brand-400 ring-brand-400" : "bg-brand-400 text-ink-950 ring-ink-950",
+                  isPinned ? "bg-ink-950 text-brand-400 ring-brand-400" : "bg-brand-600 text-white ring-ink-950",
                 )}
                 aria-hidden="true"
               >

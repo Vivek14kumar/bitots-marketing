@@ -62,7 +62,7 @@ export default function ComparisonTabs() {
               <div>
                 {sol.recommended ? (
                   <p className="eyebrow flex items-center gap-1.5 text-ink-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand-400" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-600" aria-hidden="true" />
                     Recommended
                   </p>
                 ) : null}

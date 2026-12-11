@@ -5,7 +5,7 @@ import { BOOK_DEMO_HREF } from "@/lib/siteConfig";
 import { cn } from "@/lib/ui";
 
 const LINK =
-  "group inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink-950 underline decoration-brand-400 decoration-2 underline-offset-4 hover:decoration-ink-950";
+  "group inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink-950 underline decoration-brand-600 decoration-2 underline-offset-4 hover:decoration-ink-950";
 
 function AsideLink({ href, label, numeric }) {
   const content = (

@@ -217,13 +217,13 @@ export default function SuiteExplorer() {
                   onClick={() => pickFacility(f)}
                   className={cn(
                     "relative flex min-h-[52px] items-center gap-3 rounded-lg border px-3 text-left text-[13px] font-semibold transition-colors",
-                    on ? "border-ink-950 text-white" : "border-slate-300 bg-white text-ink-950 hover:border-ink-400",
+                    on ? "border-brand-600 text-white" : "border-slate-300 bg-white text-ink-950 hover:border-ink-400",
                   )}
                 >
                   {on ? (
                     <motion.span
                       layoutId="suite-facility-pill"
-                      className="absolute inset-0 rounded-[7px] bg-ink-950"
+                      className="absolute inset-0 rounded-[7px] bg-brand-600"
                       transition={{
                         type: "spring",
                         stiffness: 480,
@@ -231,7 +231,7 @@ export default function SuiteExplorer() {
                       }}
                     />
                   ) : null}
-                  <Icon className={cn("relative size-5 shrink-0", on ? "text-brand-400" : "text-ink-500")} aria-hidden="true" />
+                  <Icon className={cn("relative size-5 shrink-0", on ? "text-white" : "text-ink-500")} aria-hidden="true" />
                   <span className="relative leading-snug">{f.label}</span>
                 </button>
               );
@@ -257,19 +257,19 @@ export default function SuiteExplorer() {
                   onClick={() => toggle(m.id)}
                   className={cn(
                     "inline-flex min-h-[44px] items-center gap-2 rounded-md border px-3 text-[13px] font-medium transition-colors",
-                    on ? "border-ink-950 bg-ink-950 text-white" : "border-slate-300 bg-white text-slate-700 hover:border-slate-400",
+                    on ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 bg-white text-slate-700 hover:border-slate-400",
                   )}
                 >
                   <span
                     className={cn(
                       "flex size-4 shrink-0 items-center justify-center rounded-[3px] border",
-                      on ? "border-brand-400 bg-brand-400 text-ink-950" : "border-slate-300",
+                      on ? "border-white bg-white text-brand-700" : "border-slate-300",
                     )}
                     aria-hidden="true"
                   >
                     {on ? <Check className="size-3" strokeWidth={4} /> : null}
                   </span>
-                  <Icon className={cn("size-4", on ? "text-brand-400" : "text-slate-400")} aria-hidden="true" />
+                  <Icon className={cn("size-4", on ? "text-white" : "text-slate-400")} aria-hidden="true" />
                   {m.label}
                 </button>
               );

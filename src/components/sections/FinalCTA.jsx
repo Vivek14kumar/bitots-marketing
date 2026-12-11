@@ -14,7 +14,7 @@ export default function FinalCTA({
     <section aria-labelledby={headingId} className="border-t border-slate-200 bg-surface">
       <Reveal className="container-page grid gap-10 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
         <div>
-          <span className="block h-1 w-10 bg-brand-400" aria-hidden="true" />
+          <span className="block h-1 w-10 bg-brand-600" aria-hidden="true" />
           <h2 id={headingId} className="mt-6 max-w-2xl text-[clamp(1.75rem,2.4vw+1rem,2.75rem)] font-semibold leading-[1.1]">
             {title}
           </h2>

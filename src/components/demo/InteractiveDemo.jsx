@@ -175,10 +175,10 @@ export default function InteractiveDemo() {
                       className="absolute inset-0 rounded-md bg-ink-950 lg:bg-white lg:shadow-[0_0_0_1px_rgb(226_232_240)]"
                       transition={{ type: "spring", stiffness: 520, damping: 42 }}
                     >
-                      <span className="absolute inset-y-2 left-0 hidden w-0.5 rounded-full bg-ink-950 lg:block" />
+                      <span className="absolute inset-y-2 left-0 hidden w-0.5 rounded-full bg-brand-600 lg:block" />
                     </motion.span>
                   ) : null}
-                  <Icon className={cn("relative h-4 w-4 shrink-0", selected ? "text-brand-400 lg:text-ink-950" : "text-slate-400")} aria-hidden="true" />
+                  <Icon className={cn("relative h-4 w-4 shrink-0", selected ? "text-brand-400 lg:text-brand-600" : "text-slate-400")} aria-hidden="true" />
                   <span className="relative whitespace-nowrap">{m.label}</span>
                 </button>
               );
@@ -236,7 +236,7 @@ export default function InteractiveDemo() {
             {playing ? (
               <motion.div
                 key={active}
-                className="h-full origin-left bg-brand-400"
+                className="h-full origin-left bg-brand-600"
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: STEP_MS / 1000, ease: "linear" }}

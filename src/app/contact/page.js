@@ -76,11 +76,11 @@ function QuickContact() {
       </div>
       <p className="mt-4 text-sm leading-relaxed text-slate-600">
         Or email{" "}
-        <a href={`mailto:${siteConfig.email}`} className="font-semibold text-ink-950 underline decoration-brand-400 decoration-2 underline-offset-4">
+        <a href={`mailto:${siteConfig.email}`} className="font-semibold text-ink-950 underline decoration-brand-600 decoration-2 underline-offset-4">
           {siteConfig.email}
         </a>
         , or{" "}
-        <a href="#contact-form" className="font-semibold text-ink-950 underline decoration-brand-400 decoration-2 underline-offset-4">
+        <a href="#contact-form" className="font-semibold text-ink-950 underline decoration-brand-600 decoration-2 underline-offset-4">
           send the form below
         </a>
         .

@@ -69,6 +69,7 @@ function NavDropdown({ menu, pathname, open, setOpenId }) {
         className={cn(
           "inline-flex min-h-[44px] items-center gap-1 rounded-md px-3 text-sm font-medium transition-colors",
           open || current ? "text-ink-950" : "text-slate-600 hover:text-ink-950",
+          current && "underline decoration-brand-600 decoration-2 underline-offset-8",
         )}
       >
         {menu.label}
@@ -111,12 +112,12 @@ function NavDropdown({ menu, pathname, open, setOpenId }) {
                           aria-hidden="true"
                         >
                           <Icon className="size-4" />
-                          <span className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-brand-400 opacity-0 transition-opacity group-hover:opacity-100" />
+                          <span className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-brand-600 opacity-0 transition-opacity group-hover:opacity-100" />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center gap-2 text-sm font-semibold text-ink-950">
                             {item.label}
-                            {here ? <span className="h-1.5 w-1.5 rounded-full bg-brand-400" aria-hidden="true" /> : null}
+                            {here ? <span className="h-1.5 w-1.5 rounded-full bg-brand-600" aria-hidden="true" /> : null}
                           </span>
                           <span className="mt-0.5 block text-[13px] leading-snug text-slate-500">{item.description}</span>
                         </span>
@@ -208,7 +209,9 @@ export default function Navbar() {
                     aria-current={isCurrent(pathname, m.href) ? "page" : undefined}
                     className={cn(
                       "inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium transition-colors",
-                      isCurrent(pathname, m.href) ? "text-ink-950" : "text-slate-600 hover:text-ink-950",
+                      isCurrent(pathname, m.href)
+                        ? "text-ink-950 underline decoration-brand-600 decoration-2 underline-offset-8"
+                        : "text-slate-600 hover:text-ink-950",
                     )}
                   >
                     {m.label}
@@ -303,7 +306,7 @@ export default function Navbar() {
                                   </span>
                                   {item.label}
                                 </span>
-                                {here ? <span className="h-1.5 w-1.5 rounded-full bg-brand-400" aria-hidden="true" /> : null}
+                                {here ? <span className="h-1.5 w-1.5 rounded-full bg-brand-600" aria-hidden="true" /> : null}
                               </Link>
                             </li>
                           );
@@ -324,7 +327,7 @@ export default function Navbar() {
                         >
                           {m.label}
                           {isCurrent(pathname, m.href) ? (
-                            <span className="h-1.5 w-1.5 rounded-full bg-brand-400" aria-hidden="true" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand-600" aria-hidden="true" />
                           ) : null}
                         </Link>
                       </li>

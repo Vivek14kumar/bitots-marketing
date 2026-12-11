@@ -32,7 +32,7 @@ export default function PageFAQ({
               href={whatsappLink(whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-ink-950 underline decoration-brand-400 decoration-2 underline-offset-4"
+              className="inline-flex items-center gap-1.5 font-semibold text-ink-950 underline decoration-brand-600 decoration-2 underline-offset-4"
             >
               <FaWhatsapp className="size-4 shrink-0 text-emerald-700" aria-hidden="true" />
               Ask on WhatsApp

@@ -109,7 +109,7 @@ export default function BenefitsSection() {
           <Stats />
           <Link
             href={BOOK_DEMO_HREF}
-            className="group mt-8 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink-950 underline decoration-brand-400 decoration-2 underline-offset-4"
+            className="group mt-8 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink-950 underline decoration-brand-600 decoration-2 underline-offset-4"
           >
             See it with your hospital&apos;s own data
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -130,7 +130,7 @@ export default function BenefitsSection() {
                   aria-hidden="true"
                 >
                   <r.icon className="size-5" />
-                  <span className="absolute right-2.5 -bottom-px left-2.5 h-0.5 rounded-full bg-brand-400" />
+                  <span className="absolute right-2.5 -bottom-px left-2.5 h-0.5 rounded-full bg-brand-600" />
                 </span>
               </StaggerItem>
               <div className="min-w-0">

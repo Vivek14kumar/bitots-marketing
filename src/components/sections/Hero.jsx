@@ -43,7 +43,7 @@ export default function Hero() {
         <div className="grid gap-4 sm:gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-12">
           <div className="min-w-0">
             <p className="eyebrow flex items-center gap-2 text-ink-500">
-              <span className="h-px w-5 bg-brand-400" aria-hidden="true" />
+              <span className="h-px w-5 bg-brand-600" aria-hidden="true" />
               <span className="sm:hidden">Hospital software · India</span>
               <span className="hidden sm:inline">Hospital management software for India</span>
             </p>
@@ -52,7 +52,7 @@ export default function Hero() {
               id="hero-heading"
               className="mt-3 max-w-[20ch] text-[28px] leading-[1.15] font-semibold sm:mt-5 sm:text-4xl sm:leading-[1.1] lg:text-[clamp(2.75rem,3.2vw+1rem,3.5rem)] lg:leading-[1.06]"
             >
-              Your hospital’s OPD, IPD, billing, lab and pharmacy — run as <span className="underline decoration-yellow-400">one system.</span>
+              Your hospital’s OPD, IPD, billing, lab and pharmacy — run as <span className="underline decoration-[#0e7c86]">one system.</span>
             </h1>
 
             <ul className="mt-4 flex flex-wrap gap-1 sm:hidden" aria-label="Compliance and coverage">
@@ -154,7 +154,7 @@ export default function Hero() {
             {DASHBOARD_HOTSPOTS.map((h, i) => (
               <li key={h.id} className="flex gap-3 rounded-lg border border-slate-200 bg-white p-3">
                 <span
-                  className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-400 text-[11px] font-bold tabular-nums text-ink-950 ring-[3px] ring-ink-950"
+                  className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[11px] font-bold tabular-nums text-white ring-[3px] ring-ink-950"
                   aria-hidden="true"
                 >
                   {i + 1}

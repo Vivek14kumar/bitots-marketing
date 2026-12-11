@@ -131,17 +131,18 @@ export default function DemoVideoPlayer() {
                 >
                   {posterSrc ? (
                     // eslint-disable-next-line @next/next/no-img-element -- optional poster path from config, size unknown
-                    <img src={posterSrc} alt="" className="absolute inset-0 size-full object-cover opacity-50" />
+                    <img src={posterSrc} alt="" className="absolute inset-0 size-full object-cover" />
                   ) : (
                     <Image
                       src={HERO_SCREEN.image}
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 860px, 100vw"
-                      className="object-cover object-left-top opacity-35"
+                      className="object-cover object-left-top"
                     />
                   )}
-                  <div className={cn("absolute inset-0", failed ? "bg-ink-950/80" : "bg-ink-950/55")} aria-hidden="true" />
+                  {/* the preview stays at full clarity; only the fallback message needs a scrim behind its text */}
+                  {failed ? <div className="absolute inset-0 bg-ink-950/80" aria-hidden="true" /> : null}
 
                   {failed ? (
                     <div className="relative flex size-full flex-col items-center justify-center px-6 text-center">
@@ -159,36 +160,28 @@ export default function DemoVideoPlayer() {
                       ) : null}
                       <Link
                         href="#live-demo"
-                        className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-md bg-brand-400 px-4 text-sm font-semibold text-ink-950 hover:bg-brand-300"
+                        className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-md bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
                       >
                         <MousePointerClick className="size-4" aria-hidden="true" />
                         Open the interactive tour
                       </Link>
                     </div>
                   ) : (
+                    // The whole preview is the play target; the visible cue is a compact pill in the corner,
+                    // so the dashboard in the poster stays unblocked.
                     <button
                       type="button"
                       onClick={() => playFrom(0)}
-                      className="group relative flex size-full flex-col items-center justify-center gap-4 focus-visible:outline-brand-400"
+                      className="group absolute inset-0 size-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-400"
                       aria-label={`Play the Bitots walkthrough video (${duration})`}
                     >
-                      <span className="relative flex size-16 items-center justify-center sm:size-20">
-                        <span className="absolute inset-0 animate-map-pulse rounded-full border-2 border-brand-400" aria-hidden="true" />
-                        <motion.span
-                          whileHover={{ scale: 1.08 }}
-                          whileTap={{ scale: 0.96 }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 400,
-                            damping: 22,
-                          }}
-                          className="relative flex size-full items-center justify-center rounded-full bg-brand-400 text-ink-950 shadow-[0_12px_32px_-8px_rgb(0_0_0/0.6)]"
-                        >
-                          <Play className="ml-1 size-7 fill-current sm:size-8" aria-hidden="true" />
-                        </motion.span>
-                      </span>
-                      <span className="rounded-md bg-ink-950/70 px-3 py-1.5 text-[13px] font-semibold text-white">
-                        Play walkthrough · <span className="tabular-nums">{duration}</span>
+                      <span className="absolute bottom-3 left-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-ink-950 py-1 pr-3.5 pl-1 text-[12px] font-semibold sm:bottom-4 sm:left-4 sm:min-h-[44px] sm:gap-2.5 sm:py-1.5 sm:pr-4 sm:pl-1.5 sm:text-[13px] text-white shadow-[0_10px_24px_-10px_rgb(1_0_42/0.7)] ring-1 ring-white/10 transition-[background-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:bg-ink-800 group-active:translate-y-0">
+                        <span className="flex size-7 items-center justify-center rounded-full bg-brand-600 text-white sm:size-8" aria-hidden="true">
+                          <Play className="ml-0.5 size-3.5 fill-current" />
+                        </span>
+                        <span aria-hidden="true">
+                          Play<span className="hidden sm:inline"> walkthrough</span> · <span className="tabular-nums">{duration}</span>
+                        </span>
                       </span>
                     </button>
                   )}
@@ -237,7 +230,7 @@ export default function DemoVideoPlayer() {
                   </span>
                   <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-slate-100">
                     <span
-                      className="block h-full origin-left bg-brand-400 transition-transform duration-500 ease-linear"
+                      className="block h-full origin-left bg-brand-600 transition-transform duration-500 ease-linear"
                       style={{ transform: `scaleX(${progress})` }}
                     />
                   </span>

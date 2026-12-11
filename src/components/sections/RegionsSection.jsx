@@ -48,7 +48,7 @@ export default function RegionsSection({
               <p className="mt-5 text-[15px] leading-relaxed text-slate-600">{r.note}</p>
               <Link
                 href={r.href}
-                className="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-950 underline decoration-brand-400 decoration-2 underline-offset-4 hover:decoration-ink-950"
+                className="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-950 underline decoration-brand-600 decoration-2 underline-offset-4 hover:decoration-ink-950"
               >
                 Hospital software in {r.city}
               </Link>

@@ -187,7 +187,7 @@ export default function AboutPage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-lg font-semibold">
-                  <Link href={p.href} className="underline decoration-brand-400 decoration-2 underline-offset-4 hover:decoration-ink-950">
+                  <Link href={p.href} className="underline decoration-brand-600 decoration-2 underline-offset-4 hover:decoration-ink-950">
                     {p.name}
                   </Link>
                 </h3>

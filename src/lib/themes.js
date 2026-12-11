@@ -1,5 +1,5 @@
 /**
- * Page accent themes. The site stays ink + logo yellow; the two solution pages add a restrained accent
+ * Page accent themes. The site stays ink + Bitots clinical teal (brand-*); the two solution pages add a restrained accent
  * that echoes their programme: ABDM -> teal #0D9488 (teal-600) + sky #0284C7 (sky-600), Ayushman Bharat
  * PM-JAY -> saffron #EA580C (orange-600) + emerald #059669 (emerald-600).
  * The -600 shades are used for icons, rules and bars (non-text, ≥ 3:1 on white); text uses -700/-800
@@ -8,14 +8,14 @@
  */
 export const THEMES = {
   default: {
-    rule: "bg-brand-400",
+    rule: "bg-brand-600",
     iconBadge: "bg-slate-100 text-ink-950 group-hover:bg-ink-950 group-hover:text-brand-400",
-    iconUnderline: "bg-brand-400",
+    iconUnderline: "bg-brand-600",
     check: "text-ink-950",
     keyText: "text-ink-950",
     keyTag: "border border-slate-200 text-ink-700",
-    noteRule: "border-brand-400",
-    barFill: "bg-brand-400",
+    noteRule: "border-brand-600",
+    barFill: "bg-brand-600",
     barTrack: "bg-slate-200",
   },
   abdm: {

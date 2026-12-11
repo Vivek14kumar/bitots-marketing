@@ -36,7 +36,7 @@ export default function RelatedLinks({ id, eyebrow = "Related", title, links, cl
                   <Icon className="size-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold text-ink-950 group-hover:underline group-hover:decoration-brand-400 group-hover:decoration-2 group-hover:underline-offset-4">
+                  <span className="block font-semibold text-ink-950 group-hover:underline group-hover:decoration-brand-600 group-hover:decoration-2 group-hover:underline-offset-4">
                     {l.label}
                   </span>
                   <span className="mt-1 block text-sm leading-relaxed text-slate-500">{l.description}</span>

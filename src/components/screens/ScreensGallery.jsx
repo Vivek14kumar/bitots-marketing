@@ -90,7 +90,7 @@ export default function ScreensGallery() {
               href={screen.image.src}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink-950 underline decoration-brand-400 decoration-2 underline-offset-4 hover:decoration-ink-950"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink-950 underline decoration-brand-600 decoration-2 underline-offset-4 hover:decoration-ink-950"
             >
               <Maximize2 className="h-4 w-4" aria-hidden="true" />
               Open full-size screenshot

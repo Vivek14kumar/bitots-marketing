@@ -11,17 +11,16 @@ export function cn(...classes) {
 export const btn = {
   base: "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60",
   // ink — the default primary action on light surfaces
-  primary: "bg-ink-950 text-white hover:bg-ink-800 focus-visible:outline-ink-700",
-  // logo yellow — primary action on the dark ink band only
-  accent: "bg-brand-400 text-ink-950 hover:bg-brand-300 focus-visible:outline-brand-400",
-  // logo yellow on a light surface — the homepage hero's main CTA only (inset ring defines the edge on white)
-  brand:
-    "bg-brand-400 text-ink-950 shadow-sm ring-1 ring-ink-950/10 ring-inset hover:bg-brand-500 focus-visible:outline-ink-950",
+  primary: "bg-ink-950 text-white hover:bg-ink-800 focus-visible:outline-brand-600",
+  // clinical teal — primary action on the dark ink band
+  accent: "bg-brand-600 text-white hover:bg-brand-700 focus-visible:outline-brand-400",
+  // clinical teal on a light surface — the homepage hero's main CTA
+  brand: "bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus-visible:outline-brand-600",
   whatsapp: "bg-emerald-700 text-white hover:bg-emerald-800 focus-visible:outline-emerald-700",
   secondary:
-    "border border-slate-300 bg-white text-ink-950 hover:border-ink-950 focus-visible:outline-ink-700",
+    "border border-slate-300 bg-white text-ink-950 hover:border-ink-950 focus-visible:outline-brand-600",
   secondaryDark: "border border-white/25 text-white hover:border-white/60 focus-visible:outline-brand-400",
-  ghost: "text-ink-950 hover:bg-slate-100 focus-visible:outline-ink-700",
+  ghost: "text-ink-950 hover:bg-slate-100 focus-visible:outline-brand-600",
   sm: "min-h-[44px] px-3 text-sm",
   md: "min-h-[44px] px-4 text-sm",
   lg: "min-h-[48px] px-5 text-[15px]",

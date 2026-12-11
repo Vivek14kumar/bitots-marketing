@@ -99,7 +99,7 @@ function IpdPanel() {
                 b === "o" && "border-ink-950 bg-ink-950 text-white",
                 b === "v" && "border-slate-200 text-slate-500",
                 b === "c" && "border-amber-200 bg-amber-50 text-amber-800",
-                b === "me" && "border-brand-500 bg-brand-400 text-ink-950",
+                b === "me" && "border-brand-600 bg-brand-400 text-ink-950",
               )}
             >
               <BedDouble className="size-3.5" aria-hidden="true" />

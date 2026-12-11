@@ -25,7 +25,7 @@ function LinkList({ links }) {
     <ul className="space-y-2.5 text-sm">
       {links.map((l) => (
         <li key={l.href + l.label}>
-          <Link href={l.href} className="hover:text-ink-950 hover:underline">
+          <Link href={l.href} className="hover:text-ink-950 decoration-brand-600 decoration-2 underline-offset-4 hover:underline">
             {l.label}
           </Link>
         </li>
@@ -56,7 +56,7 @@ export default function Footer() {
           <ul className="mt-2 space-y-1 text-sm text-ink-950">
             {siteConfig.regions.map((r) => (
               <li key={r.id}>
-                <Link href={r.href} className="hover:underline">
+                <Link href={r.href} className="decoration-brand-600 decoration-2 underline-offset-4 hover:underline">
                   <span className="font-semibold">{r.city}</span> <span className="text-slate-500">· {r.state}</span>
                 </Link>
               </li>
@@ -85,13 +85,13 @@ export default function Footer() {
           <ul className="space-y-2.5 text-sm">
             {siteConfig.phones.map((p) => (
               <li key={p.e164}>
-                <a href={`tel:${p.e164}`} className="font-medium tabular-nums text-ink-950 hover:underline">
+                <a href={`tel:${p.e164}`} className="font-medium tabular-nums text-ink-950 decoration-brand-600 decoration-2 underline-offset-4 hover:underline">
                   {p.display}
                 </a>
               </li>
             ))}
             <li>
-              <a href={`mailto:${siteConfig.email}`} className="font-medium text-ink-950 hover:underline">
+              <a href={`mailto:${siteConfig.email}`} className="font-medium text-ink-950 decoration-brand-600 decoration-2 underline-offset-4 hover:underline">
                 {siteConfig.email}
               </a>
             </li>

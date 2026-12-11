@@ -30,7 +30,7 @@ function SpecSheet() {
               <th
                 key={s.id}
                 scope="col"
-                className={cn("px-5 pb-4 align-bottom", s.recommended && "bg-white shadow-[inset_0_2px_0_#FFD900]")}
+                className={cn("px-5 pb-4 align-bottom", s.recommended && "bg-white shadow-[inset_0_2px_0_#0E7C86]")}
               >
                 {s.recommended ? <span className="eyebrow block pt-4 text-ink-500">Recommended</span> : null}
                 <span className="mt-1 block font-display text-[15px] font-semibold tracking-tight text-ink-950">

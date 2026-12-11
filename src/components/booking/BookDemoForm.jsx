@@ -144,19 +144,19 @@ function RadioCards({ id, name, options, value, onChange, describedBy, className
           <label
             key={o.id}
             className={cn(
-              "flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-md border px-3 text-[13px] font-medium transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ink-950/15",
-              checked ? "border-ink-950 text-ink-950" : "border-slate-300 text-slate-700 hover:border-slate-400",
+              "flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-md border px-3 text-[13px] font-medium transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-brand-600/30",
+              checked ? "border-brand-600 text-ink-950" : "border-slate-300 text-slate-700 hover:border-slate-400",
             )}
           >
             <input type="radio" name={name} value={o.id} checked={checked} onChange={() => onChange(o.id)} className="sr-only" />
             <span
               className={cn(
                 "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
-                checked ? "border-ink-950" : "border-slate-300",
+                checked ? "border-brand-600" : "border-slate-300",
               )}
               aria-hidden="true"
             >
-              {checked ? <span className="h-2 w-2 rounded-full bg-ink-950" /> : null}
+              {checked ? <span className="h-2 w-2 rounded-full bg-brand-600" /> : null}
             </span>
             {o.label}
           </label>
@@ -534,15 +534,15 @@ export default function BookDemoForm({ defaultMode = "demo", allowModeSwitch = f
                         <label
                           key={m.id}
                           className={cn(
-                            "inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md border px-3 text-[13px] font-medium transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ink-950/15",
-                            on ? "border-ink-950 bg-ink-950 text-white" : "border-slate-300 text-slate-700 hover:border-slate-400",
+                            "inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md border px-3 text-[13px] font-medium transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-brand-600/30",
+                            on ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 text-slate-700 hover:border-slate-400",
                           )}
                         >
                           <input type="checkbox" checked={on} onChange={() => toggleModule(m.id)} className="sr-only" />
                           <span
                             className={cn(
                               "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] border",
-                              on ? "border-brand-400 bg-brand-400 text-ink-950" : "border-slate-300",
+                              on ? "border-white bg-white text-brand-700" : "border-slate-300",
                             )}
                             aria-hidden="true"
                           >

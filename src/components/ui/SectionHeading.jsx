@@ -20,9 +20,9 @@ export default function SectionHeading({ eyebrow, title, lead, id, align = "left
     <>
       {eyebrow ? (
         <p className={cn("eyebrow flex items-center gap-2", centered && "justify-center", dark ? "text-ink-200" : "text-ink-500")}>
-          <span className="h-px w-5 bg-brand-400" aria-hidden="true" />
+          <span className="h-px w-5 bg-brand-600" aria-hidden="true" />
           {eyebrow}
-          {centered ? <span className="h-px w-5 bg-brand-400" aria-hidden="true" /> : null}
+          {centered ? <span className="h-px w-5 bg-brand-600" aria-hidden="true" /> : null}
         </p>
       ) : null}
       <Heading

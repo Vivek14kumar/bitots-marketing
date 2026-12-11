@@ -84,7 +84,7 @@ export default function PharmacyCounterCard() {
                 <label
                   key={b.id}
                   className={cn(
-                    "flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-md border px-2.5 text-[12px] transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ink-950/15",
+                    "flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-md border px-2.5 text-[12px] transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-brand-600/30",
                     on ? "border-ink-950" : "border-slate-200 hover:border-slate-400",
                   )}
                 >

@@ -55,7 +55,7 @@ export const RAIL_ACCENTS = {
 };
 
 /**
- * Clickable stage rail: done stages fill yellow, the current one is white, later ones stay dim.
+ * Clickable stage rail: done stages fill aqua teal, the current one is white, later ones stay dim.
  * The connecting line is a scaleX transform, so progress animates on the compositor only.
  * @param {{id: string, label: string, icon: React.ComponentType}[]} stages
  */
@@ -119,7 +119,7 @@ export function DetailCard({ children, className }) {
   return <div className={cn("rounded-md bg-white p-3.5", className)}>{children}</div>;
 }
 
-/** Small primary action on the dark band (logo yellow is reserved for actions on ink). */
+/** Small primary action on the dark band (clinical teal, white text). */
 export function BandButton({ onClick, children, disabled, icon: Icon, tone = "accent", className }) {
   return (
     <button
@@ -128,7 +128,7 @@ export function BandButton({ onClick, children, disabled, icon: Icon, tone = "ac
       disabled={disabled}
       className={cn(
         "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-3.5 text-[13px] font-semibold transition-colors focus-visible:outline-brand-400 disabled:cursor-not-allowed disabled:opacity-50",
-        tone === "accent" ? "bg-brand-400 text-ink-950 hover:bg-brand-300" : "border border-white/20 text-white hover:border-white/50",
+        tone === "accent" ? "bg-brand-600 text-white hover:bg-brand-700" : "border border-white/20 text-white hover:border-white/50",
         className,
       )}
     >

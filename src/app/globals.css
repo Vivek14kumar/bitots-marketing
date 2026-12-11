@@ -2,9 +2,16 @@
 
 /*
  * Bitots brand system — derived from /public/bitots-logo.jpeg
- *   ink    #01002A  (logo field)  → headings, primary actions, the one dark band
- *   yellow #FFD900  (logo dot)    → sparing accent only: marks, rules, CTA on dark.
- *                                   Never as text on white (fails contrast).
+ *   ink   #01002A (logo field) → headings, primary actions, the one dark band
+ *   brand = Bitots Clinical Teal, the accent used in the live Bitots HIMS UI:
+ *     brand-600 #0E7C86 (hover brand-700 #0B636B) → filled buttons, active toggles, rules, eyebrow bars,
+ *                                   link underlines, progress bars and focus outlines on light surfaces.
+ *                                   White text on it is 4.9:1 (AA).
+ *     brand-400 #26B9C7             → the same accent on ink (#0E7C86 is too dark there): map pins,
+ *                                   pulse rings, routes, video highlights, icons on ink. 8.5:1 on ink.
+ *     brand-100 #D5EFF2             → marker highlight behind ink text; brand-200 → text selection.
+ *   Teal text on white uses brand-700 or darker.
+ * The logo file itself keeps its yellow dot; the UI no longer uses yellow.
  * Status colours (emerald / amber / rose) are reserved for state, never decoration.
  */
 @theme {
@@ -20,12 +27,15 @@
   --color-ink-900: #0a0935;
   --color-ink-950: #01002a;
 
-  --color-brand-50: #fffbe5;
-  --color-brand-100: #fff5bf;
-  --color-brand-300: #ffe55c;
-  --color-brand-400: #ffd900;
-  --color-brand-500: #e6c300;
-  --color-brand-700: #7a6400;
+  --color-brand-50: #effafb;
+  --color-brand-100: #d5eff2;
+  --color-brand-200: #aee0e6;
+  --color-brand-300: #6fd0da;
+  --color-brand-400: #26b9c7;
+  --color-brand-500: #1499a5;
+  --color-brand-600: #0e7c86;
+  --color-brand-700: #0b636b;
+  --color-brand-800: #0a4f55;
 
   /* data-viz accent (validated with orange-700: CVD ΔE 26, contrast ≥ 3:1) */
   --color-chart-1: #4b49b8;
@@ -105,11 +115,11 @@
   }
 
   ::selection {
-    @apply bg-brand-300 text-ink-950;
+    @apply bg-brand-200 text-ink-950;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ink-700;
+    @apply outline-2 outline-offset-2 outline-brand-600;
   }
 
   summary::-webkit-details-marker {
@@ -168,19 +178,19 @@
   mask-image: radial-gradient(ellipse 80% 95% at 90% 10%, #000 10%, transparent 70%);
 }
 
-/* homepage hero surface: slate-50 with three faint, wide colour washes (logo gold, sky, teal).
+/* homepage hero surface: slate-50 with three faint, wide colour washes (clinical teal, aqua, teal).
    Low alpha and large radii so they read as light falling on the page, not as blobs; text sits on near-white. */
 @utility hero-wash {
   background-color: var(--color-slate-50);
   background-image:
-    radial-gradient(60% 70% at 8% 0%, rgb(255 217 0 / 0.16), transparent 70%),
-    radial-gradient(50% 60% at 96% 6%, rgb(2 132 199 / 0.11), transparent 70%),
+    radial-gradient(60% 70% at 8% 0%, rgb(14 124 134 / 0.12), transparent 70%),
+    radial-gradient(50% 60% at 96% 6%, rgb(38 185 199 / 0.10), transparent 70%),
     radial-gradient(55% 55% at 72% 100%, rgb(13 148 136 / 0.10), transparent 70%);
 }
 
-/* marker-pen highlight behind a phrase (logo gold under ink text); clone keeps it on every wrapped line */
+/* marker-pen highlight behind a phrase (brand-100 #D5EFF2 teal tint under ink text); clone keeps it on every wrapped line */
 @utility highlight-brand {
-  background-image: linear-gradient(transparent 58%, var(--color-brand-400) 58%, var(--color-brand-400) 90%, transparent 90%);
+  background-image: linear-gradient(transparent 58%, var(--color-brand-100) 58%, var(--color-brand-100) 90%, transparent 90%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   padding-inline: 0.08em;

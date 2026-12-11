@@ -115,7 +115,7 @@ function htmlEmail(lead) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F8FA;padding:24px 12px">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden">
-        <tr><td style="background:#01002A;padding:18px 24px;border-bottom:3px solid #FFD900">
+        <tr><td style="background:#01002A;padding:18px 24px;border-bottom:3px solid #26B9C7">
           <div style="color:#FFFFFF;font-size:17px;font-weight:700">${title}</div>
           <div style="color:#B1B0CF;font-size:13px;margin-top:4px">From ${escapeHtml(lead.sourcePage)} on bitots.com</div>
         </td></tr>
